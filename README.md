@@ -4,7 +4,7 @@
 
 
 
-Pitwall is a Formula 1 telemetry and race analysis project. Compare drivers, trace where lap time is gained or lost, explore circuits, and test strategy decisions - all in one place.
+**Pitwall** is a Formula 1 telemetry and race analysis project. Compare drivers, trace where lap time is gained or lost, explore circuits, and test strategy decisions - all in one place.
 
 > Pitwall is in early development and currently uses offline demo data.
 
