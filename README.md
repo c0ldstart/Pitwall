@@ -2,7 +2,7 @@
 
 **Your race engineering workstation.**
 
-Pitwall is a motorsport desktop application for exploring telemetry, comparing drivers, and analyzing race performance.
+ Pitwall is a Formula 1 telemetry analysis platform built with Python, designed to explore race data, visualize driver performance, compare lap times, analyze speed and telemetry traces, and uncover insights from on-track performance.
 
 > Pitwall is in early development. Its current datasets are deterministic, offline demos—not real Formula 1 telemetry.
 
