@@ -1,26 +1,53 @@
 # Pitwall
 
- Pitwall is a Formula 1 telemetry analysis platform built with Python, designed to explore race data, visualize driver performance, compare lap times, analyze speed and telemetry traces, and uncover insights from on-track performance.
+**Find the tenth. Understand the lap.**
 
-> Pitwall is in early development. Its current datasets are deterministic, offline demos—not real Formula 1 telemetry.
+Pitwall is a Formula 1 telemetry and race analysis project. Compare drivers, trace where lap time is gained or lost, explore circuits, and test strategy decisions - all in one place.
 
-## What's available
+> Pitwall is in early development and currently uses offline demo data. The telemetry, race results, and circuit layouts are simulated.
 
-- **Home:** Inspect a schematic 2D car blueprint and open any workspace from the launch panel.
-- **Session selection:** Explore demo sessions and 24-round calendars for the 2024 and 2025 seasons.
-- **Overview:** View a 20-driver demo timing tower and select drivers for comparison.
-- **Telemetry Lab:** Compare synchronized channels, select laps and a ghost driver, jump to corners, and inspect a 10 m delta breakdown.
-- **Driver Comparison:** Examine lap and sector metrics alongside corner entry, apex, and exit data.
-- **Track Analysis:** Inspect schematic 2D metric maps and a 3D elevation view.
-- **Race Strategy:** Explore stints, tyre degradation estimates, and a one-stop pit-window simulation.
-- **Performance Insights:** Review evidence-backed findings and jump to their positions in the telemetry lab.
-- **Reports:** Export CSV files and a PDF engineering dossier.
+## Inside Pitwall
 
-Dark and light themes, three text densities, and Ctrl+1 through Ctrl+7 workspace shortcuts are available. The interactive 3D car landing experience, exploded view, and 3D airflow and dimension overlays are not yet implemented. This version's desktop interface and PDF export still need runtime verification.
+### Overview
 
-## Get started on Windows
+Start with a 20-driver timing tower. Pick two drivers and see how they stack up across a session.
 
-Install Python 3.11 or newer, open PowerShell in the `pitwall` folder, and run:
+### Telemetry Lab
+
+Get into the details of a lap. Compare speed, throttle, braking, gears, RPM, and DRS on a shared distance scale. Jump to a corner, add a ghost driver, or inspect the delta in 10-metre intervals.
+
+### Driver Comparison
+
+See where two drivers differ across sectors and corners—from braking and entry speed to the apex and exit.
+
+### Track Analysis
+
+Explore a circuit through 2D maps and a 3D elevation view. Colour the track by time delta, speed difference, braking, or throttle.
+
+### Race Strategy
+
+Look at stint timelines and tyre degradation, then experiment with pit windows to see how an undercut or overcut could change the race.
+
+### Performance Insights
+
+Find the moments that shaped the comparison, with observations linked to positions on the track.
+
+### Reports
+
+Export telemetry, corner, and comparison data as CSV files or generate an engineering report as a PDF.
+
+## Getting Started
+
+You'll need **Python 3.11 or newer**.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/c0ldstart/Pitwall.git
+cd Pitwall
+```
+
+On Windows, open PowerShell in the project folder and run:
 
 ```powershell
 py -m venv .venv
@@ -28,17 +55,24 @@ py -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-Pitwall opens in its own desktop window and runs its demo data offline. Interactive charts are displayed inside the application.
+## A Note on the Data
 
-## Understanding the data
+Pitwall currently runs on deterministic demo data, so the same selection produces the same results. It does not use live or historical Formula 1 telemetry.
 
-Demo data is generated consistently for the same session and driver selection. Delta is calculated as **Time B − Time A**: a positive value means Driver A is ahead. When a channel is unavailable, Pitwall marks it as missing instead of replacing it with zero.
+**Delta = Time B − Time A.** A positive delta means Driver A is ahead. If a channel is unavailable, Pitwall marks it as missing instead of filling it with zeroes.
 
-## Built with
+## Project Status
 
-Python, PySide6, Plotly, Pandas, NumPy, and SciPy.
+Pitwall is still finding its pace, it needs further testing.
+
+## Contributing
+
+Found a bug or have an idea? See [CONTRIBUTING](CONTRIBUTING.md)
+
+Contributions are welcome, whether it's a fix, a feature, or a better way to explain something.
 
 ## License
 
 Pitwall is licensed under the [GNU General Public License v3.0](LICENSE.md).
-See [NOTICE](NOTICE.md) for copyright and third-party licensing information.
+
+---
