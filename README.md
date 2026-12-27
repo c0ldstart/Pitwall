@@ -70,7 +70,7 @@ Found a security vulnerability? Please report it privately instead of opening a 
 
 See our [Security Policy](SECURITY.md) for details.
 
-## Contributing## Contributing
+## Contributing
 
 Found a bug or have an idea for Pitwall? Whether it’s a fix, a feature, or a documentation improvement, contributions are welcome.
 
