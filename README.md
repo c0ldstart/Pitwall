@@ -1,9 +1,11 @@
 <p align="center">
-  <img src="assets/pitwall.svg" alt="pitwall logo" width="500">
+  <img src="assets/pitwall.svg" alt="pitwall logo" width="600">
 </p>
 
 
 <p align="center"><em>Every lap, decoded.</em></p
+
+#
 
 
 **Pitwall** is a formula 1 telemetry and race analysis project. Compare drivers, trace where lap time is gained or lost, explore circuits, and test strategy decisions - all in one place.
