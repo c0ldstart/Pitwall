@@ -39,3 +39,8 @@ Demo data is generated consistently for the same session and driver selection. D
 ## Built with
 
 Python, PySide6, Plotly, Pandas, NumPy, and SciPy.
+
+## License
+
+Pitwall is licensed under the [GNU General Public License v3.0](LICENSE).
+See [NOTICE](NOTICE) for attribution and information about third-party components.
