@@ -43,4 +43,4 @@ Python, PySide6, Plotly, Pandas, NumPy, and SciPy.
 ## License
 
 Pitwall is licensed under the [GNU General Public License v3.0](LICENSE).
-See [NOTICE](NOTICE) for attribution and information about third-party components.
+See [NOTICE](NOTICE) for copyright and third-party licensing information.

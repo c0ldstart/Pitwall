@@ -1,11 +1,6 @@
 Pitwall
 Copyright (c) 2026 Musab
 
-Pitwall includes code originally developed for GPiq-Lab,
-Copyright (c) 2026 Musab. The inherited code has been adapted and modified
-for Pitwall's desktop application, including changes to its interface,
-branding, and analysis integration.
-
 Pitwall is distributed under the GNU General Public License, version 3.0 only.
 See LICENSE for the complete license text. Third-party components and assets
 remain subject to their own licenses.
