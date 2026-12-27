@@ -1,10 +1,23 @@
 # Pitwall
 
-A desktop Formula 1 engineering workstation, it uses offline, deterministic demonstration data and does not contain real F1 telemetry.
+**Your desktop race engineering workstation.**
 
-## Run on Windows
+Pitwall is a Formula 1-inspired desktop application for exploring telemetry, comparing drivers, and analyzing race performance.
 
-Install Python 3.11 or newer, then in PowerShell:
+> Pitwall is in early development. Its current datasets are deterministic, offline demos—not real Formula 1 telemetry.
+
+## What's Available
+
+- **Session Selection:** Explore demo sessions from the 2024 and 2025 seasons.
+- **Overview:** View a 20-driver demo timing tower.
+- **Telemetry Lab:** Compare synchronized speed, time delta, throttle, and braking traces.
+- **Driver Comparison:** Examine lap, sector, and performance metrics side by side.
+
+Track Analysis, Race Strategy, Performance Insights, Reports, and the 3D car experience are planned and are not yet available.
+
+## Get Started on Windows
+
+Install Python 3.11 or newer, open PowerShell in the `pitwall` folder, and run:
 
 ```powershell
 py -m venv .venv
@@ -12,10 +25,8 @@ py -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-Pitwall runs in a desktop window. It does not need Streamlit or a server. Plotly is rendered inside Qt WebEngine and is bundled locally by the Python package.
+Pitwall opens in its own desktop window and runs its demo data offline. Interactive charts are displayed inside the application.
 
-## Current port status
+## Understanding the Data
 
-The desktop foundation includes a 2024/2025 session selector, demo timing tower, driver comparison, and interactive synchronized telemetry graphs. The remaining workspaces and the 3D car are not yet ported; their navigation entries are clearly marked. Original GPiq-Lab calculation and demonstration data modules are included for the migration.
-
-Delta is Time B minus Time A: a positive result means Driver A is ahead. Missing channels are identified as unavailable, never replaced with zero.
+Demo data is generated consistently for the same session and driver selection. Delta is calculated as **Time B − Time A**: a positive value means Driver A is ahead. When a channel is unavailable, Pitwall marks it as missing instead of replacing it with zero.
