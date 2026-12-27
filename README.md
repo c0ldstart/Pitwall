@@ -1,6 +1,6 @@
 # Pitwall
 
-**Your desktop race engineering workstation.**
+**Your race engineering workstation.**
 
 Pitwall is a motorsport desktop application for exploring telemetry, comparing drivers, and analyzing race performance.
 
