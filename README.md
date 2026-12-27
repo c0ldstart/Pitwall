@@ -5,11 +5,11 @@
 
                                               
 
-##
 <p align="center">
 <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">&nbsp;<img src="https://img.shields.io/badge/Formula_1-Telemetry-E10600?style=flat-square&logo=f1&logoColor=white">&nbsp;<img src="https://img.shields.io/badge/License-GPLv3-2EA44F?style=flat-square&logo=gnu&logoColor=white">
 </p>
 
+##
 
                                                 
 **Pitwall** is a formula 1 telemetry and race analysis project. Compare drivers, trace where lap time is gained or lost, explore circuits, and test strategy decisions - all in one place.
