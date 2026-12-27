@@ -911,7 +911,7 @@ def build_print_report_html(
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>GPiq Engineering Report — {html.escape(gp)} {html.escape(session)}</title>
+  <title>Pitwall Engineering Report — {html.escape(gp)} {html.escape(session)}</title>
   <style>
     @page {{ size: A4 landscape; margin: 12mm; }}
     body {{
@@ -1038,7 +1038,7 @@ def build_print_report_html(
     </div>
   </div>
   <div class="banner">
-    PROVENANCE NOTICE: All telemetry values in this report originate from GPiq's deterministic offline demo dataset.
+    PROVENANCE NOTICE: All telemetry values in this report originate from Pitwall's deterministic offline demo dataset.
     Sign convention: {html.escape(DELTA_CONVENTION)}.
   </div>
   {"".join(body_sections)}
