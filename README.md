@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/pitwall-logo1.png" alt="pitwall logo" width="500">
+  <img src="assets/pitwall.svg" alt="pitwall logo" width="500">
 </p>
 
 # Pitwall
