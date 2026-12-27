@@ -2,7 +2,7 @@
 
 **Your desktop race engineering workstation.**
 
-Pitwall is a Formula 1-inspired desktop application for exploring telemetry, comparing drivers, and analyzing race performance.
+Pitwall is a motorsport desktop application for exploring telemetry, comparing drivers, and analyzing race performance.
 
 > Pitwall is in early development. Its current datasets are deterministic, offline demos—not real Formula 1 telemetry.
 
