@@ -79,5 +79,3 @@ Read the [Contributing Guide](CONTRIBUTING.md) to get started.
 ## License
 
 Pitwall is licensed under the [General Public License v3.0](LICENSE.md).
-
----
