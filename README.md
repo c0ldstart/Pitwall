@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/pitwall-logo1.png" alt="pitwall logo" width="100">
+</p>
+
 # Pitwall
 
 
