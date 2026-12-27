@@ -220,7 +220,7 @@ class Pitwall(QMainWindow):
         foreground = "#111827" if self.light_mode else "#F0F2F4"
         html = f"""<!doctype html><html><head><meta charset='utf-8'><style>
         body {{ margin: 0; background: {background}; color: {foreground}; font: 12px monospace; }}
-        .gpiq-bp-zone {{ cursor: pointer; }} .gpiq-bp-zone:hover {{ filter: brightness(1.6); }}
+        .pitwall-bp-zone {{ cursor: pointer; }} .pitwall-bp-zone:hover {{ filter: brightness(1.6); }}
         #info {{ padding: 8px 20px; color: #4C9AFF; }} svg {{ width: 100%; height: auto; max-height: 290px; }}
         </style></head><body>{svg}<div id='info'>HOVER OR CLICK A COMPONENT TO INSPECT · SCHEMATIC DEMO</div>
         <script>document.querySelectorAll('[data-bp-zone]').forEach(zone => {{
