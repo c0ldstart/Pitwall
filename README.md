@@ -64,11 +64,17 @@ Pitwall currently runs on deterministic demo data, so the same selection produce
 
 Pitwall is still finding its pace, it needs further testing.
 
-## Contributing
+## Security
 
-Found a bug or have an idea? See [CONTRIBUTING](CONTRIBUTING.md)
+Found a security vulnerability? Please report it privately instead of opening a public issue.
 
-Contributions are welcome, whether it's a fix, a feature, or a better way to explain something.
+See our [Security Policy](SECURITY.md) for details.
+
+## Contributing## Contributing
+
+Found a bug or have an idea for Pitwall? Whether it’s a fix, a feature, or a documentation improvement, contributions are welcome.
+
+Read the [Contributing Guide](CONTRIBUTING.md) to get started.
 
 ## License
 
