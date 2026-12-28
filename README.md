@@ -83,6 +83,8 @@ Pitwall currently runs on deterministic demo data, so the same selection produce
 
 Pitwall is in early development. The 3D car and PDF reports need further testing across different systems.
 
+See the [Changelog](CHANGELOG.md) for a detailed history of updates.
+
 ## Security
 
 Found a security vulnerability? Please report it privately instead of opening a public issue.
