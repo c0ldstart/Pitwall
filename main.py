@@ -4,8 +4,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-from PySide6.QtCore import QUrl
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtCore import QByteArray, Qt, QUrl
+from PySide6.QtGui import QKeySequence, QPainter, QPixmap, QShortcut
+from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QMainWindow,
     QMessageBox, QPushButton, QSpinBox, QStackedWidget, QTableWidget, QTableWidgetItem,
@@ -67,9 +68,11 @@ class Pitwall(QMainWindow):
         sidebar.setFixedWidth(220)
         menu = QVBoxLayout(sidebar)
         menu.setContentsMargins(18, 25, 12, 20)
-        logo = QLabel("PITWALL  / /")
-        logo.setObjectName("logo")
-        menu.addWidget(logo)
+        self.logo = QLabel()
+        self.logo.setObjectName("logo")
+        self.logo.setAccessibleName("Pitwall")
+        self.update_logo()
+        menu.addWidget(self.logo)
         caption = QLabel("RACE ENGINEERING")
         caption.setObjectName("muted")
         menu.addWidget(caption)
@@ -300,6 +303,29 @@ class Pitwall(QMainWindow):
         if row >= 0 and self.tower.item(row, 1):
             target.setCurrentText(self.tower.item(row, 1).text())
 
+    def update_logo(self):
+        """Render the shared wordmark, with a readable light-theme variant."""
+        asset_path = Path(__file__).resolve().parent / "assets" / "pitwall.svg"
+        try:
+            svg = asset_path.read_bytes()
+        except OSError:
+            self.logo.setText("PITWALL")
+            return
+
+        if self.light_mode:
+            svg = svg.replace(b"#f6efe6", b"#111827")
+        renderer = QSvgRenderer(QByteArray(svg))
+        if not renderer.isValid():
+            self.logo.setText("PITWALL")
+            return
+
+        pixmap = QPixmap(185, 32)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        renderer.render(painter)
+        painter.end()
+        self.logo.setPixmap(pixmap)
+
     def apply_preferences(self, *_):
         self.light_mode = self.theme.currentText() == "Light"
         stylesheet = STYLE
@@ -312,6 +338,7 @@ class Pitwall(QMainWindow):
                 stylesheet = stylesheet.replace(dark, light)
         size = {"Compact": "10px", "Standard": "12px", "Focused": "14px"}[self.density.currentText()]
         QApplication.instance().setStyleSheet(stylesheet.replace("font-size: 12px", f"font-size: {size}"))
+        self.update_logo()
         if self.data:
             self.draw_blueprint()
             self.draw_lab()
