@@ -871,7 +871,7 @@ def build_stint_pace_figure(
                 x=sub["LapNumber"],
                 y=sub["LapTime_s"],
                 mode="markers+lines",
-                name=f"{drv} Measured (Demo)",
+                name=f"{drv} simulated",
                 line=dict(color=drv_colors[drv], width=1.4, dash=dash_b if drv == driver_b else "solid"),
                 marker=dict(size=5, color=drv_colors[drv]),
                 hovertemplate=f"{drv} Lap %{{x}}: %{{y:.3f}} s<extra></extra>",
@@ -927,7 +927,7 @@ def build_pit_what_if_figure(
             x=sim_df["LapNumber"],
             y=sim_df["Gap_Baseline_s"],
             mode="lines",
-            name="Measured Demo Gap (B − A)",
+            name="Simulated baseline gap (B − A)",
             line=dict(color=pal["text_secondary"], width=1.4, dash="dot"),
             hovertemplate="Lap %{x} Baseline Gap: %{y:+.2f} s<extra></extra>",
         )

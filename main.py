@@ -29,29 +29,40 @@ from season_data import (
 
 STYLE = """
 QMainWindow, QWidget#appRoot { background: #090B0E; }
-QWidget { color: #F0F2F4; font-family: 'Segoe UI'; font-size: 12px; }
+QWidget { color: #F0F2F4; font-family: 'Segoe UI'; font-size: 13px; }
 QLabel { background: transparent; }
 QFrame#navBar, QFrame#sessionBar, QFrame#workspaceCard, QFrame#launchDock { background: #101318; border: 1px solid #292F38; border-radius: 8px; }
 QFrame#workspaceCard QLabel, QFrame#launchDock QLabel, QFrame#sessionBar QLabel { background: transparent; border: 0; }
 QLabel#logo { font-size: 24px; font-weight: 800; color: #F0F2F4; }
 QLabel#muted { color: #929BA6; }
-QLabel#heading { font-size: 25px; font-weight: 700; }
-QLabel#heroKicker, QLabel#eyebrow { color: #929BA6; font-family: 'Consolas'; font-size: 10px; }
-QLabel#heroTitle { font-size: 38px; font-weight: 700; }
+QLabel#heading { font-size: 26px; font-weight: 600; }
+QLabel#heroKicker, QLabel#eyebrow { color: #929BA6; font-family: 'Consolas'; font-size: 12px; }
+QLabel#heroTitle { font-size: 36px; font-weight: 600; }
 QLabel#cardTitle { font-size: 15px; font-weight: 600; }
-QLabel#notice { color: #E5C453; background: transparent; font-family: 'Consolas'; font-size: 10px; }
-QPushButton { text-align: left; border: 1px solid #292F38; border-radius: 5px; padding: 8px 12px; color: #F0F2F4; background: #151A20; }
+QPushButton { text-align: left; border: 1px solid #292F38; border-radius: 4px; padding: 8px 12px; color: #F0F2F4; background: #151A20; }
 QPushButton:hover { border-color: #4C9AFF; }
 QPushButton:focus { border-color: #4C9AFF; }
-QPushButton#navButton { text-align: center; border: 0; padding: 9px 8px; color: #929BA6; background: transparent; }
+QPushButton#navButton { text-align: center; border: 0; padding: 8px; color: #929BA6; background: transparent; }
 QPushButton#navButton:hover { color: #F0F2F4; background: #151A20; }
+QPushButton#navButton:focus { border: 1px solid #929BA6; }
 QPushButton#navButton:checked { color: #F0F2F4; background: #151A20; border-bottom: 2px solid #E10600; }
+QPushButton#navButton:checked:focus { border: 1px solid #929BA6; border-bottom: 2px solid #E10600; }
 QPushButton#primaryAction { text-align: center; border: 0; background: #E10600; color: #FFFFFF; font-weight: 600; }
 QPushButton#primaryAction:hover { background: #C91510; }
-QComboBox, QSpinBox { background: #151A20; border: 1px solid #3D4654; border-radius: 4px; padding: 6px; min-width: 80px; }
+QPushButton#primaryAction:focus { border: 2px solid #F0F2F4; }
+QComboBox, QSpinBox { background: #151A20; border: 1px solid #3D4654; border-radius: 4px; padding: 6px; min-width: 80px; min-height: 20px; }
 QScrollArea { border: 0; background: transparent; }
+QScrollBar:vertical { background: transparent; width: 8px; margin: 0; }
+QScrollBar::handle:vertical { background: #3D4654; min-height: 28px; border-radius: 4px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+QScrollBar:horizontal { background: transparent; height: 8px; margin: 0; }
+QScrollBar::handle:horizontal { background: #3D4654; min-width: 28px; border-radius: 4px; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { background: transparent; }
 QTableWidget { background: #101318; alternate-background-color: #151A20; border: 1px solid #292F38; gridline-color: #292F38; }
 QHeaderView::section { background: #151A20; color: #929BA6; padding: 8px; border: 0; }
+QTableCornerButton::section { background: #151A20; border: 0; }
 """
 
 WORKSPACES = ["Overview", "Telemetry Lab", "Driver Comparison", "Track Analysis",
@@ -75,7 +86,7 @@ class Pitwall(QMainWindow):
         self.setCentralWidget(root)
         root.setObjectName("appRoot")
         outer = QVBoxLayout(root)
-        outer.setContentsMargins(28, 18, 28, 18)
+        outer.setContentsMargins(28, 20, 28, 20)
         outer.setSpacing(12)
 
         brand = QHBoxLayout()
@@ -85,13 +96,10 @@ class Pitwall(QMainWindow):
         self.update_logo()
         brand.addWidget(self.logo)
         brand.addSpacing(12)
-        caption = QLabel("FORMULA 1 / ENGINEERING ANALYSIS")
+        caption = QLabel("Formula 1 / Engineering analysis")
         caption.setObjectName("eyebrow")
         brand.addWidget(caption)
         brand.addStretch()
-        demo = QLabel("●  OFFLINE DEMO")
-        demo.setObjectName("notice")
-        brand.addWidget(demo)
         self.theme = QComboBox()
         self.theme.setAccessibleName("Color theme")
         self.theme.addItems(["Dark", "Light"])
@@ -107,8 +115,8 @@ class Pitwall(QMainWindow):
         nav = QFrame()
         nav.setObjectName("navBar")
         nav_layout = QHBoxLayout(nav)
-        nav_layout.setContentsMargins(6, 3, 6, 3)
-        nav_layout.setSpacing(2)
+        nav_layout.setContentsMargins(8, 4, 8, 4)
+        nav_layout.setSpacing(4)
         self.home_button = QPushButton("Home")
         self.home_button.setObjectName("navButton")
         self.home_button.setCheckable(True)
@@ -131,13 +139,13 @@ class Pitwall(QMainWindow):
         session_bar = QFrame()
         session_bar.setObjectName("sessionBar")
         controls = QHBoxLayout(session_bar)
-        controls.setContentsMargins(14, 8, 14, 8)
+        controls.setContentsMargins(16, 8, 16, 8)
         controls.setSpacing(12)
         self.season, self.gp, self.session = QComboBox(), QComboBox(), QComboBox()
         self.driver_a, self.driver_b = QComboBox(), QComboBox()
-        for label, combo in [("SEASON", self.season), ("GRAND PRIX", self.gp),
-                             ("SESSION", self.session), ("DRIVER A", self.driver_a),
-                             ("DRIVER B", self.driver_b)]:
+        for label, combo in [("Season", self.season), ("Grand Prix", self.gp),
+                             ("Session", self.session), ("Driver A", self.driver_a),
+                             ("Driver B", self.driver_b)]:
             col = QVBoxLayout()
             col.setSpacing(4)
             text = QLabel(label)
@@ -145,11 +153,8 @@ class Pitwall(QMainWindow):
             combo.setAccessibleName(label)
             col.addWidget(text)
             col.addWidget(combo)
-            controls.addLayout(col, 2 if label == "GRAND PRIX" else 1)
+            controls.addLayout(col, 2 if label == "Grand Prix" else 1)
         outer.addWidget(session_bar)
-        self.notice = QLabel("DEMO DATA  ·  Synthetic telemetry and schematic circuits. Not official F1 data.")
-        self.notice.setObjectName("muted")
-        outer.addWidget(self.notice)
         outer.addWidget(self.pages, 1)
 
         self.tower = QTableWidget()
@@ -178,9 +183,9 @@ class Pitwall(QMainWindow):
         lab_layout.addWidget(self.lab_info)
         lab_controls = QGridLayout()
         lab_controls.setHorizontalSpacing(8)
-        lab_controls.setVerticalSpacing(6)
+        lab_controls.setVerticalSpacing(8)
         self.lap_a_selector, self.lap_b_selector, self.ghost_selector = QComboBox(), QComboBox(), QComboBox()
-        for index, (label, combo) in enumerate((("LAP A", self.lap_a_selector), ("LAP B", self.lap_b_selector), ("GHOST", self.ghost_selector))):
+        for index, (label, combo) in enumerate((("Lap A", self.lap_a_selector), ("Lap B", self.lap_b_selector), ("Ghost", self.ghost_selector))):
             combo.setAccessibleName(label)
             lab_controls.addWidget(QLabel(label), 0, index * 2)
             lab_controls.addWidget(combo, 0, index * 2 + 1)
@@ -191,13 +196,13 @@ class Pitwall(QMainWindow):
         self.turn_selector = QComboBox()
         self.turn_selector.setAccessibleName("Jump to turn")
         self.turn_selector.currentIndexChanged.connect(self.jump_to_turn)
-        lab_controls.addWidget(QLabel("TURN"), 1, 0)
+        lab_controls.addWidget(QLabel("Turn"), 1, 0)
         lab_controls.addWidget(self.turn_selector, 1, 1)
         self.cursor = QSpinBox()
         self.cursor.setAccessibleName("Distance cursor")
         self.cursor.setSuffix(" m")
         self.cursor.valueChanged.connect(self.draw_lab)
-        lab_controls.addWidget(QLabel("CURSOR"), 1, 2)
+        lab_controls.addWidget(QLabel("Cursor"), 1, 2)
         lab_controls.addWidget(self.cursor, 1, 3)
         intervals = QPushButton("10 m breakdown")
         intervals.clicked.connect(self.show_intervals)
@@ -206,10 +211,10 @@ class Pitwall(QMainWindow):
         lab_layout.addWidget(self.chart, 1)
         self.pages.addWidget(lab)
         self.comparison = QTableWidget()
-        self.compare_info = QLabel("Demo laps · driver metrics and sector comparison")
+        self.compare_info = QLabel("Driver metrics and sector comparison")
         comparison_page = self.table_page("Driver Comparison", self.compare_info, self.comparison)
         self.corner_table = QTableWidget()
-        comparison_page.layout().addWidget(QLabel("CORNER ENTRY / APEX / EXIT"))
+        comparison_page.layout().addWidget(QLabel("Corner entry / apex / exit"))
         comparison_page.layout().addWidget(self.corner_table)
         self.pages.addWidget(comparison_page)
         self.extra = DesktopViews(self)
@@ -233,33 +238,34 @@ class Pitwall(QMainWindow):
         page = QWidget()
         page.setObjectName("appRoot")
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(4, 10, 4, 24)
-        layout.setSpacing(14)
+        layout.setContentsMargins(0, 8, 0, 24)
+        layout.setSpacing(16)
 
-        kicker = QLabel("FORMULA 1 / TELEMETRY & ENGINEERING")
+        kicker = QLabel("Formula 1 / Telemetry & engineering")
         kicker.setObjectName("heroKicker")
         kicker.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(kicker)
-        title = QLabel("RACING, DECODED.")
+        title = QLabel("Racing, decoded")
         title.setObjectName("heroTitle")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
         self.blueprint_view = QWebEngineView()
         self.blueprint_view.setAccessibleName("Interactive Formula 1 car showcase")
-        self.blueprint_view.setMinimumHeight(475)
-        self.blueprint_view.setMaximumHeight(475)
+        self.blueprint_view.setMinimumHeight(480)
+        self.blueprint_view.setMaximumHeight(480)
         layout.addWidget(self.blueprint_view)
         self.draw_blueprint()
 
         dock = QFrame()
         dock.setObjectName("launchDock")
         dock_layout = QHBoxLayout(dock)
-        dock_layout.setContentsMargins(18, 12, 18, 12)
+        dock_layout.setContentsMargins(16, 12, 16, 12)
+        dock_layout.setSpacing(12)
         dock_label = QVBoxLayout()
-        dock_kicker = QLabel("QUICK LAUNCH")
+        dock_kicker = QLabel("Quick launch")
         dock_kicker.setObjectName("eyebrow")
-        dock_title = QLabel("Take your place on the pit wall")
+        dock_title = QLabel("Choose a workspace")
         dock_title.setObjectName("cardTitle")
         dock_label.addWidget(dock_kicker)
         dock_label.addWidget(dock_title)
@@ -274,20 +280,22 @@ class Pitwall(QMainWindow):
         dock_layout.addWidget(launch)
         layout.addWidget(dock)
 
-        section = QLabel("THE WORKSPACES")
+        section = QLabel("Workspaces")
         section.setObjectName("eyebrow")
         layout.addWidget(section)
         descriptions = [
-            "Session timing and the full driver grid.",
-            "Trace speed, braking and throttle through the lap.",
-            "Compare sectors and corner performance.",
-            "Explore the circuit through telemetry and elevation.",
-            "Examine tyre wear, stints and pit windows.",
-            "Find the moments behind the lap-time delta.",
-            "Export the session data and engineering report.",
+            "Session timing and the full driver grid",
+            "Trace speed, braking and throttle through the lap",
+            "Compare sectors and corner performance",
+            "Explore the circuit through telemetry and elevation",
+            "Examine tyre wear, stints and pit windows",
+            "Find the moments behind the lap-time delta",
+            "Export the session data and engineering report",
         ]
         cards = QGridLayout()
-        cards.setSpacing(10)
+        cards.setSpacing(12)
+        cards.setColumnStretch(0, 1)
+        cards.setColumnStretch(1, 1)
         self.home_card_layout = cards
         self.home_cards = []
         self.home_card_columns = 2
@@ -295,9 +303,9 @@ class Pitwall(QMainWindow):
             card = QFrame()
             card.setObjectName("workspaceCard")
             card_layout = QVBoxLayout(card)
-            card_layout.setContentsMargins(16, 14, 16, 14)
-            card_layout.setSpacing(7)
-            number = QLabel(f"WORKSPACE  /  {index + 1:02}")
+            card_layout.setContentsMargins(16, 16, 16, 16)
+            card_layout.setSpacing(8)
+            number = QLabel(f"Workspace / {index + 1:02}")
             number.setObjectName("eyebrow")
             card_layout.addWidget(number)
             card_title = QLabel(name)
@@ -327,6 +335,8 @@ class Pitwall(QMainWindow):
         if columns != self.home_card_columns:
             for index, card in enumerate(self.home_cards):
                 self.home_card_layout.addWidget(card, index // columns, index % columns)
+            for column in range(3):
+                self.home_card_layout.setColumnStretch(column, 1 if column < columns else 0)
             self.home_card_columns = columns
 
     def draw_blueprint(self):
@@ -345,9 +355,9 @@ class Pitwall(QMainWindow):
             gp = self.data["lap_a"]["circuit"].key
         else:
             primary, accent = "#4C9AFF", "#E10600"
-            label_a, label_b, gp = "DRIVER A", "DRIVER B", "DEMO SESSION"
+            label_a, label_b, gp = "DRIVER A", "DRIVER B", "SELECT A SESSION"
         html = build_f1_car_3d_html(primary, accent, label_a, label_b, gp,
-                                     light_mode=self.light_mode, height_px=475)
+                                     light_mode=self.light_mode, height_px=480)
         script_url = bytes(QUrl.fromLocalFile(str(asset)).toEncoded()).decode("ascii")
         html = html.replace('src="three_pitwall.js"', f'src="{escape_html(script_url, quote=True)}"')
         scene_path = Path(self.chart_directory.name) / "car.html"
@@ -359,6 +369,7 @@ class Pitwall(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(12)
         header = QLabel(title)
         header.setObjectName("heading")
         info.setObjectName("muted")
@@ -459,8 +470,8 @@ class Pitwall(QMainWindow):
                                 ("#929BA6", "#475569"), ("#252116", "#FFF8DE"),
                                 ("#E5C453", "#765800")):
                 stylesheet = stylesheet.replace(dark, light)
-        size = {"Compact": "10px", "Standard": "12px", "Focused": "14px"}[self.density.currentText()]
-        QApplication.instance().setStyleSheet(stylesheet.replace("font-size: 12px", f"font-size: {size}"))
+        size = {"Compact": "12px", "Standard": "13px", "Focused": "14px"}[self.density.currentText()]
+        QApplication.instance().setStyleSheet(stylesheet.replace("font-size: 13px", f"font-size: {size}"))
         self.update_logo()
         if self.data:
             self.draw_blueprint()
@@ -495,7 +506,7 @@ class Pitwall(QMainWindow):
             self.populate(self.corner_table, d["corners"])
             lap_a, lap_b = d["lap_a"], d["lap_b"]
             delta = lap_b["lap_time_s"] - lap_a["lap_time_s"]
-            self.overview_info.setText(f"{gp} · {session} · {len(d['tower'])} demo drivers · {a} vs {b}: {format_delta(delta)}")
+            self.overview_info.setText(f"{gp} · {session} · {len(d['tower'])} drivers · {a} vs {b}: {format_delta(delta)}")
             missing = [f"{name}: {status['provenance']}" for name, status in d["sync"]["availability"].items() if not status.get("available", True)]
             self.lab_info.setText(f"{a}: {format_lap_time(lap_a['lap_time_s'])}    {b}: {format_lap_time(lap_b['lap_time_s'])}    Delta = Time B − Time A; positive = A ahead.  " + ("  ".join(missing) if missing else "5 m synchronized grid."))
             self.turn_selector.blockSignals(True)
@@ -553,7 +564,7 @@ class Pitwall(QMainWindow):
         dialog.setWindowTitle("10 m delta breakdown")
         dialog.resize(900, 650)
         layout = QVBoxLayout(dialog)
-        layout.addWidget(QLabel("Demo data · Delta = Time B − Time A; positive means Driver A is ahead."))
+        layout.addWidget(QLabel("Delta = Time B − Time A; positive means Driver A is ahead."))
         table = QTableWidget()
         self.populate(table, self.data["intervals"])
         layout.addWidget(table)
@@ -565,7 +576,7 @@ class Pitwall(QMainWindow):
         dialog.setWindowTitle(f"{self.season.currentText()} season calendar")
         dialog.resize(850, 650)
         layout = QVBoxLayout(dialog)
-        layout.addWidget(QLabel("24 rounds · demo season"))
+        layout.addWidget(QLabel("24 rounds"))
         table = QTableWidget()
         rows = [{"Round": item.round_number, "Grand Prix": item.gp_key,
                  "Circuit": item.circuit_name, "Date": item.race_date,

@@ -53,6 +53,7 @@ class DesktopViews:
         widget = QWidget()
         layout = QVBoxLayout(widget)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(12)
         label = QLabel(title)
         label.setObjectName("heading")
         layout.addWidget(label)
@@ -60,16 +61,16 @@ class DesktopViews:
 
     def pages(self):
         track, layout = self.frame("Track Analysis")
-        layout.addWidget(QLabel("Schematic demo circuit · color by selected metric"))
+        layout.addWidget(QLabel("Schematic circuit · colour by selected metric"))
         layout.addWidget(self.mode)
         layout.addWidget(self.dimension)
         layout.addWidget(self.track_view, 1)
 
         strategy, layout = self.frame("Race Strategy")
         controls = QHBoxLayout()
-        for label, widget in (("VIEW", self.strategy_mode), ("A PIT LAP", self.pit_a),
-                              ("A TYRE", self.compound_a), ("B PIT LAP", self.pit_b),
-                              ("B TYRE", self.compound_b)):
+        for label, widget in (("View", self.strategy_mode), ("A pit lap", self.pit_a),
+                              ("A tyre", self.compound_a), ("B pit lap", self.pit_b),
+                              ("B tyre", self.compound_b)):
             controls.addWidget(QLabel(label))
             controls.addWidget(widget)
         layout.addLayout(controls)
@@ -82,7 +83,7 @@ class DesktopViews:
         layout.addWidget(self.insight_table)
 
         reports, layout = self.frame("Reports")
-        layout.addWidget(QLabel("Export the current demo analysis as CSV or a PDF engineering dossier."))
+        layout.addWidget(QLabel("Export the current analysis as CSV or a PDF engineering dossier."))
         actions = QHBoxLayout()
         for text, handler in (("Export CSV files", self.export_csv), ("Save report as PDF", self.export_pdf)):
             button = QPushButton(text)
@@ -139,7 +140,7 @@ class DesktopViews:
                                         line=dict(color="#929BA6", width=4), text=track["Distance_m"],
                                         hovertemplate="Distance: %{text:.0f} m<br>Elevation: %{z:.1f} m<extra></extra>"))
             fig.update_layout(paper_bgcolor="#FFFFFF" if self.owner.light_mode else "#101318", font_color="#111827" if self.owner.light_mode else "#F0F2F4", scene=dict(bgcolor="#F8FAFC" if self.owner.light_mode else "#090B0E"),
-                              title=f"Schematic demo elevation · {metric}")
+                              title=f"Schematic elevation · {metric}")
         else:
             fig = build_track_map_figure(d["segments"], d["track"], d["lap_a"]["circuit"].corners,
                                          a, b, heat_mode=self.mode.currentText(), light_mode=self.owner.light_mode)
@@ -164,7 +165,7 @@ class DesktopViews:
             pa, pb = self.pit_a.value(), self.pit_b.value()
             sim = simulate_pit_window_what_if(laps, a, b, pa, self.compound_a.currentText(), 22.0,
                                               pb, self.compound_b.currentText(), 22.0)
-            self.strategy_info.setText(f"One-stop demo · 22 s pit loss · projected B − A: {sim['simulated_gap_s']:+.3f} s · strategy swing: {sim['strategy_swing_s']:+.3f} s")
+            self.strategy_info.setText(f"One-stop simulation · 22 s pit loss · projected B − A: {sim['simulated_gap_s']:+.3f} s · strategy swing: {sim['strategy_swing_s']:+.3f} s")
             fig = build_pit_what_if_figure(sim["sim_df"], a, b, pa, pb, light_mode=self.owner.light_mode)
         self.show_figure(self.strategy_view, fig, "strategy")
 

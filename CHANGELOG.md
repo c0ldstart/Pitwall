@@ -16,6 +16,9 @@ Notable changes to Pitwall are documented here.
 
 - Reworked the interface around a top navigation bar and a shared session selector.
 - Updated the home screen, workspace cards, telemetry controls, and layout for different window sizes.
+- Refined spacing, typography, scrollbars, focus states, and control alignment across the interface.
+- Removed the prominent offline-demo badge and banner while retaining demo labels in session selectors and reports.
+- Clarified simulated-data labels in the strategy charts.
 - Added the Pitwall wordmark to the application and adapted it for light mode.
 - Refreshed the README with the logo, badges, setup instructions, 3D car controls, and project information.
 
