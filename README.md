@@ -12,11 +12,15 @@
 ##
 
                                                 
-**Pitwall** is a formula 1 telemetry and race analysis project. Compare drivers, trace where lap time is gained or lost, explore circuits, and test strategy decisions - all in one place.
+**Pitwall** is a Formula 1 telemetry and race analysis project. Compare drivers, trace where lap time is gained or lost, explore circuits, and test strategy decisions - all in one place.
 
 > Pitwall is in early development and currently uses offline demo data.
 
 ## Inside Pitwall
+
+### 3D Car Showcase
+
+Explore a schematic Formula 1 car in 3D. Hover or click components to inspect them, switch camera views, and use the airflow, dimensions, and exploded-view controls.
 
 ### Overview
 
@@ -46,6 +50,8 @@ Find the moments that shaped the comparison, with observations linked to positio
 
 Export telemetry, corner, and comparison data as CSV files or generate an engineering report as a PDF.
 
+Move between workspaces using the top navigation. Pitwall also includes dark and light themes, layout density settings, and keyboard shortcuts (`Ctrl+1`–`Ctrl+7`).
+
 ## Getting Started
 
 You'll need **Python 3.11 or newer**.
@@ -65,6 +71,8 @@ py -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
+The 3D car uses WebGL. If your graphics setup cannot run the scene, Pitwall displays a fallback message.
+
 ## A Note on the Data
 
 Pitwall currently runs on deterministic demo data, so the same selection produces the same results. It does not use live or historical Formula 1 telemetry.
@@ -73,7 +81,7 @@ Pitwall currently runs on deterministic demo data, so the same selection produce
 
 ## Project Status
 
-Pitwall is still finding its pace, it needs further testing.
+Pitwall is in early development. The 3D car and PDF reports need further testing across different systems.
 
 ## Security
 
