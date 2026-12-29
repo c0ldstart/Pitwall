@@ -39,11 +39,12 @@ QLabel#heading { font-size: 26px; font-weight: 600; }
 QLabel#heroKicker, QLabel#eyebrow { color: #929BA6; font-family: 'Consolas'; font-size: 13px; }
 QLabel#heroTitle { font-size: 36px; font-weight: 600; }
 QLabel#cardTitle { font-size: 16px; font-weight: 600; }
-QPushButton { text-align: left; border: 1px solid #3D4654; border-radius: 6px; padding: 9px 16px; color: #F0F2F4; background: #151A20; font-weight: 500; }
-QPushButton:hover { background: #20262D; border-color: #929BA6; }
-QPushButton:focus { border-color: #4C9AFF; }
+QPushButton { text-align: left; border: 0; border-radius: 5px; padding: 6px 12px; color: #F0F2F4; background: #151A20; font-weight: 500; }
+QPushButton:hover { background: #20262D; }
+QPushButton:pressed { background: #292F38; }
+QPushButton:focus { border: 1px solid #4C9AFF; }
 QPushButton#themeButton { text-align: center; padding: 0; }
-QPushButton#navButton { text-align: center; border: 0; padding: 9px 16px; color: #929BA6; background: transparent; }
+QPushButton#navButton { text-align: center; border: 0; padding: 6px 12px; color: #929BA6; background: transparent; }
 QPushButton#navButton:hover { color: #F0F2F4; background: #151A20; }
 QPushButton#navButton:focus { border: 1px solid #929BA6; }
 QPushButton#navButton:checked { color: #F0F2F4; background: #151A20; border-bottom: 2px solid #E10600; }
@@ -536,6 +537,16 @@ class Pitwall(QMainWindow):
                                 ("#929BA6", "#475569"), ("#252116", "#FFF8DE"),
                                 ("#E5C453", "#765800")):
                 stylesheet = stylesheet.replace(dark, light)
+            stylesheet += """
+QPushButton { background: #E2E8F0; }
+QPushButton:hover { background: #CBD5E1; }
+QPushButton:pressed { background: #94A3B8; }
+QPushButton#navButton { background: transparent; }
+QPushButton#navButton:hover, QPushButton#navButton:checked,
+QPushButton#navButton[workspaceActive="true"] { background: #E2E8F0; }
+QPushButton#primaryAction { background: #E10600; }
+QPushButton#primaryAction:hover { background: #C91510; }
+"""
         size = {"Compact": "13px", "Standard": "14px", "Focused": "15px"}[self.density.currentText()]
         base_font = "font-family: 'Segoe UI'; font-size: 14px"
         QApplication.instance().setStyleSheet(stylesheet.replace(base_font, f"font-family: 'Segoe UI'; font-size: {size}"))

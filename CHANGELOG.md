@@ -14,6 +14,7 @@ Notable changes to Pitwall are documented here.
 
 ### Changed
 
+- Reduced button padding and removed default outlines, while retaining hover, pressed and keyboard focus feedback.
 - Simplified the top navigation and grouped the remaining tools under a Workspaces menu.
 - Centered the top navigation and kept its workspace menu readable across window sizes.
 - Replaced the theme dropdown with a one-click sun/moon button, with accessible labels and tooltips for both modes.
