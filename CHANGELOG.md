@@ -4,15 +4,7 @@ Notable changes to Pitwall are documented here.
 
 ## [Unreleased]
 
-### Added
-
-- An interactive 3D Formula 1 car showcase on the home screen, with component inspection, camera presets, airflow and dimension overlays, an exploded view, auto-orbit, and reset controls.
-- A locally bundled Three.js dependency for the car scene, including its MIT license notice.
-- A quick-launch dock and workspace cards for opening the seven analysis areas.
-- A contributing guide and security policy.
-- Regression checks for the car scene, including local asset use and escaping of labels.
-
-### Changed
+### 2026-12-29
 
 - Refined button sizing and keyboard focus, removed excess outlines from the car controls and navigation, and simplified workspace cards.
 - Centered the workstation title in the header and sized the navigation bar to its controls.
@@ -21,6 +13,14 @@ Notable changes to Pitwall are documented here.
 - Centered the top navigation and kept its workspace menu readable across window sizes.
 - Replaced the theme dropdown with a one-click sun/moon button, with accessible labels and tooltips for both modes.
 - Improved button styling and text readability across the home screen and 3D car controls.
+
+### 2026-12-28
+
+- An interactive 3D Formula 1 car showcase on the home screen, with component inspection, camera presets, airflow and dimension overlays, an exploded view, auto-orbit, and reset controls.
+- A locally bundled Three.js dependency for the car scene, including its MIT license notice.
+- A quick-launch dock and workspace cards for opening the seven analysis areas.
+- A contributing guide and security policy.
+- Regression checks for the car scene, including local asset use and escaping of labels.
 - Reworked the interface around a top navigation bar and a shared session selector.
 - Updated the home screen, workspace cards, telemetry controls, and layout for different window sizes.
 - Refined spacing, typography, scrollbars, focus states, and control alignment across the interface.
@@ -28,9 +28,6 @@ Notable changes to Pitwall are documented here.
 - Clarified simulated-data labels in the strategy charts.
 - Added the Pitwall wordmark to the application and adapted it for light mode.
 - Refreshed the README with the logo, badges, setup instructions, 3D car controls, and project information.
-
-### Security
-
 - Expanded `.gitignore` to exclude common local credential files, secret folders, SSH files, and private keys.
 
 ### Notes
