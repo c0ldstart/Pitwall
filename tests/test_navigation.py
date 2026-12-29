@@ -98,6 +98,22 @@ class NavigationTests(unittest.TestCase):
                         ) + 48,
                     )
 
+    def test_session_controls_remain_aligned_and_readable(self):
+        window = self.window
+        controls = (window.season, window.gp, window.session, window.driver_a, window.driver_b)
+        for width in (1000, 1440):
+            window.resize(width, 800)
+            self.app.processEvents()
+            with self.subTest(width=width):
+                self.assertTrue(all(control.isVisible() for control in controls))
+                self.assertEqual(len({control.height() for control in controls}), 1)
+                self.assertEqual(len({control.geometry().top() for control in controls}), 1)
+                self.assertGreater(window.gp.width(), window.season.width())
+                for left, right in zip(controls, controls[1:]):
+                    self.assertLess(left.geometry().right(), right.geometry().left())
+                for control in controls:
+                    self.assertGreaterEqual(control.width(), control.fontMetrics().horizontalAdvance(control.currentText()) + 28, control.accessibleName())
+
     def test_theme_icon_toggles_without_changing_layout_preferences(self):
         window = self.window
         button = window.theme_button

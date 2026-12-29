@@ -59,6 +59,9 @@ QMenu { background: #151A20; color: #F0F2F4; border: 1px solid #3D4654; padding:
 QMenu::item { padding: 8px 20px; }
 QMenu::item:selected { background: #292F38; }
 QComboBox, QSpinBox { background: #151A20; border: 1px solid #3D4654; border-radius: 4px; padding: 6px; min-width: 80px; min-height: 20px; }
+QFrame#sessionBar QComboBox { padding: 3px 6px; min-height: 20px; }
+QFrame#sessionBar QComboBox#seasonSelector { min-width: 190px; }
+QFrame#sessionBar QComboBox#sessionSelector { min-width: 160px; }
 QScrollArea { border: 0; background: transparent; }
 QScrollBar:vertical { background: transparent; width: 8px; margin: 0; }
 QScrollBar::handle:vertical { background: #3D4654; min-height: 28px; border-radius: 4px; }
@@ -169,15 +172,17 @@ class Pitwall(QMainWindow):
         session_bar = QFrame()
         session_bar.setObjectName("sessionBar")
         controls = QHBoxLayout(session_bar)
-        controls.setContentsMargins(16, 8, 16, 8)
-        controls.setSpacing(12)
+        controls.setContentsMargins(12, 4, 12, 4)
+        controls.setSpacing(8)
         self.season, self.gp, self.session = QComboBox(), QComboBox(), QComboBox()
+        self.season.setObjectName("seasonSelector")
+        self.session.setObjectName("sessionSelector")
         self.driver_a, self.driver_b = QComboBox(), QComboBox()
         for label, combo in [("Season", self.season), ("Grand Prix", self.gp),
                              ("Session", self.session), ("Driver A", self.driver_a),
                              ("Driver B", self.driver_b)]:
             col = QVBoxLayout()
-            col.setSpacing(4)
+            col.setSpacing(2)
             text = QLabel(label)
             text.setObjectName("eyebrow")
             combo.setAccessibleName(label)
