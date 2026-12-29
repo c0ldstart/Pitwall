@@ -85,6 +85,10 @@ class NavigationTests(unittest.TestCase):
                     self.app.processEvents()
                     nav = self.window.home_button.parentWidget()
                     root = self.window.centralWidget()
+                    for button in (self.window.home_button, *self.window.buttons, self.window.workspace_button):
+                        self.assertGreaterEqual(button.height(), 42)
+                        self.assertGreaterEqual(button.geometry().left(), 0)
+                        self.assertLess(button.geometry().right(), nav.width())
                     self.assertLessEqual(abs(nav.geometry().center().x() - root.rect().center().x()), 2)
                     self.assertLessEqual(abs(self.window.header_caption.geometry().center().x() - root.rect().center().x()), 2)
                     self.assertLessEqual(nav.width(), nav.layout().sizeHint().width() + 2)

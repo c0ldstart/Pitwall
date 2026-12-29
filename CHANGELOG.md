@@ -6,6 +6,7 @@ Notable changes to Pitwall are documented here.
 
 ### 2026-12-29
 
+- Increased the size and emphasis of the main navigation tabs while keeping the workspace menu centered.
 - Made the session selector more compact with tighter spacing and aligned controls.
 - Refined button sizing and keyboard focus, removed excess outlines from the car controls and navigation, and simplified workspace cards.
 - Centered the workstation title in the header and sized the navigation bar to its controls.

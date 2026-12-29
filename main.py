@@ -45,7 +45,7 @@ QPushButton:hover { background: #20262D; }
 QPushButton:pressed { background: #292F38; }
 QPushButton:focus { border: 1px solid #4C9AFF; }
 QPushButton#themeButton { text-align: center; padding: 0; }
-QPushButton#navButton { text-align: center; border: 0; padding: 6px 12px; color: #929BA6; background: transparent; }
+QPushButton#navButton { text-align: center; border: 0; padding: 10px 20px; min-height: 22px; font-size: 15px; font-weight: 600; color: #929BA6; background: transparent; }
 QPushButton#navButton:hover { color: #F0F2F4; background: #151A20; }
 QPushButton#navButton:focus { border: 1px solid #929BA6; }
 QPushButton#navButton:checked { color: #F0F2F4; background: #151A20; border-bottom: 2px solid #E10600; }
@@ -432,7 +432,7 @@ class Pitwall(QMainWindow):
     def update_workspace_button_width(self):
         metrics = self.workspace_button.fontMetrics()
         labels = ["Workspaces", *WORKSPACES[2:]]
-        required = max(208, max(metrics.horizontalAdvance(label) for label in labels) + 48)
+        required = max(224, max(metrics.horizontalAdvance(label) for label in labels) + 64)
         self._workspace_button_width = max(getattr(self, "_workspace_button_width", 0), required)
         self.workspace_button.setFixedWidth(self._workspace_button_width)
 
