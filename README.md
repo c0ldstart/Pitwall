@@ -79,15 +79,18 @@ Pitwall currently runs on deterministic demo data, so the same selection produce
 
 **Delta = Time B − Time A.** A positive delta means Driver A is ahead. If a channel is unavailable, Pitwall marks it as missing instead of filling it with zeroes.
 
+## Documentation
+
+- [User Guide](docs/user-guide.md) - Learn your way around Pitwall.
+- [Data and Methodology](docs/data-and-methodology.md) - Understand the data, calculations, and limitations.
+- [Troubleshooting](docs/troubleshooting.md) - Find help with setup and common issues.
+- [Architecture](docs/architecture.md) - Explore how the project fits together.
+
 ## Project Status
 
-Pitwall is in early development. The 3D car and PDF reports need further testing across different systems.
+Pitwall is in early development. It need further testing across different systems.
 
 See the [Changelog](CHANGELOG.md) for a detailed history of updates.
-
-## Architecture
-
-For a look at how Pitwall is structured, see the [Architecture Guide](docs/architecture.md).
 
 ## Security
 
