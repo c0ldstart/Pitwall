@@ -65,7 +65,8 @@ class NavigationTests(unittest.TestCase):
                 self.app.processEvents()
                 self.assertEqual(self.window.pages.currentIndex(), index)
                 self.assertTrue(self.window.workspace_button.property("workspaceActive"))
-                self.assertEqual(self.window.workspace_button.text(), self.main.WORKSPACES[index])
+                self.assertEqual(self.window.workspace_button.text(), "Workspaces")
+                self.assertIn(self.main.WORKSPACES[index], self.window.workspace_button.accessibleName())
 
     def test_dismissing_menu_does_not_change_active_page(self):
         QTimer.singleShot(100, self.window.workspace_menu.close)
@@ -95,12 +96,7 @@ class NavigationTests(unittest.TestCase):
                     left = self.window.home_button.geometry().left()
                     right = nav.width() - self.window.workspace_button.geometry().right() - 1
                     self.assertLessEqual(abs(left - right), 2)
-                    self.assertGreaterEqual(
-                        self.window.workspace_button.width(),
-                        self.window.workspace_button.fontMetrics().horizontalAdvance(
-                            self.window.workspace_button.text()
-                        ) + 48,
-                    )
+                    self.assertLessEqual(self.window.workspace_button.width(), self.window.workspace_button.sizeHint().width() + 2)
 
     def test_session_controls_remain_aligned_and_readable(self):
         window = self.window

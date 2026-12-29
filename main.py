@@ -40,8 +40,8 @@ QLabel#heading { font-size: 26px; font-weight: 600; }
 QLabel#heroKicker, QLabel#eyebrow { color: #929BA6; font-family: 'Consolas'; font-size: 13px; }
 QLabel#heroTitle { font-size: 36px; font-weight: 600; }
 QLabel#cardTitle { font-size: 16px; font-weight: 600; }
-QPushButton { text-align: center; border: 0; border-radius: 6px; padding: 8px 16px; color: #F0F2F4; background: #151A20; font-weight: 500; }
-QPushButton:hover { background: #20262D; }
+QPushButton { text-align: center; border: 0; border-radius: 6px; padding: 8px 16px; color: #929BA6; background: transparent; font-weight: 500; }
+QPushButton:hover { color: #F0F2F4; background: #20262D; }
 QPushButton:pressed { background: #292F38; }
 QPushButton:focus { border: 1px solid #4C9AFF; }
 QPushButton#themeButton { text-align: center; padding: 0; }
@@ -154,7 +154,6 @@ class Pitwall(QMainWindow):
         self.workspace_button = QPushButton("Workspaces")
         self.workspace_button.setObjectName("navButton")
         self.workspace_button.setAccessibleName("More workspaces")
-        self.update_workspace_button_width()
         self.workspace_button.setProperty("workspaceActive", False)
         self.workspace_menu = QMenu(self.workspace_button)
         self.workspace_actions = {}
@@ -421,20 +420,11 @@ class Pitwall(QMainWindow):
         for i, button in enumerate(self.buttons):
             button.setChecked(i == index)
         in_menu = 2 <= index < len(WORKSPACES)
-        self.workspace_button.setText(WORKSPACES[index] if in_menu else "Workspaces")
         self.workspace_button.setAccessibleName(f"{WORKSPACES[index]}, more workspaces" if in_menu else "More workspaces")
         self.workspace_button.setProperty("workspaceActive", in_menu)
         self.workspace_button.style().unpolish(self.workspace_button)
         self.workspace_button.style().polish(self.workspace_button)
-        self.update_workspace_button_width()
         self.workspace_button.update()
-
-    def update_workspace_button_width(self):
-        metrics = self.workspace_button.fontMetrics()
-        labels = ["Workspaces", *WORKSPACES[2:]]
-        required = max(224, max(metrics.horizontalAdvance(label) for label in labels) + 64)
-        self._workspace_button_width = max(getattr(self, "_workspace_button_width", 0), required)
-        self.workspace_button.setFixedWidth(self._workspace_button_width)
 
     def load_gps(self, *_):
         self.gp.blockSignals(True)
@@ -548,8 +538,8 @@ class Pitwall(QMainWindow):
                                 ("#E5C453", "#765800")):
                 stylesheet = stylesheet.replace(dark, light)
             stylesheet += """
-QPushButton { background: #E2E8F0; }
-QPushButton:hover { background: #CBD5E1; }
+QPushButton { background: transparent; }
+QPushButton:hover { background: #E2E8F0; }
 QPushButton:pressed { background: #94A3B8; }
 QPushButton#navButton { background: transparent; }
 QPushButton#navButton:hover, QPushButton#navButton:checked,
@@ -562,7 +552,6 @@ QPushButton#primaryAction:hover { background: #C91510; }
         QApplication.instance().setStyleSheet(stylesheet.replace(base_font, f"font-family: 'Segoe UI'; font-size: {size}"))
         self.update_logo()
         self.update_theme_button()
-        self.update_workspace_button_width()
         if self.data:
             self.draw_blueprint()
             self.draw_lab()
