@@ -10,7 +10,7 @@ from PySide6.QtGui import QKeySequence, QPainter, QPixmap, QShortcut
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QMainWindow,
-    QMessageBox, QPushButton, QScrollArea, QSpinBox, QStackedWidget, QTableWidget, QTableWidgetItem,
+    QMenu, QMessageBox, QPushButton, QScrollArea, QSpinBox, QStackedWidget, QTableWidget, QTableWidgetItem,
     QVBoxLayout, QWidget,
 )
 from PySide6.QtWebEngineWidgets import QWebEngineView
@@ -29,27 +29,32 @@ from season_data import (
 
 STYLE = """
 QMainWindow, QWidget#appRoot { background: #090B0E; }
-QWidget { color: #F0F2F4; font-family: 'Segoe UI'; font-size: 13px; }
+QWidget { color: #F0F2F4; font-family: 'Segoe UI'; font-size: 14px; }
 QLabel { background: transparent; }
 QFrame#navBar, QFrame#sessionBar, QFrame#workspaceCard, QFrame#launchDock { background: #101318; border: 1px solid #292F38; border-radius: 8px; }
 QFrame#workspaceCard QLabel, QFrame#launchDock QLabel, QFrame#sessionBar QLabel { background: transparent; border: 0; }
 QLabel#logo { font-size: 24px; font-weight: 800; color: #F0F2F4; }
 QLabel#muted { color: #929BA6; }
 QLabel#heading { font-size: 26px; font-weight: 600; }
-QLabel#heroKicker, QLabel#eyebrow { color: #929BA6; font-family: 'Consolas'; font-size: 12px; }
+QLabel#heroKicker, QLabel#eyebrow { color: #929BA6; font-family: 'Consolas'; font-size: 13px; }
 QLabel#heroTitle { font-size: 36px; font-weight: 600; }
-QLabel#cardTitle { font-size: 15px; font-weight: 600; }
-QPushButton { text-align: left; border: 1px solid #292F38; border-radius: 4px; padding: 8px 12px; color: #F0F2F4; background: #151A20; }
-QPushButton:hover { border-color: #4C9AFF; }
+QLabel#cardTitle { font-size: 16px; font-weight: 600; }
+QPushButton { text-align: left; border: 1px solid #3D4654; border-radius: 6px; padding: 9px 16px; color: #F0F2F4; background: #151A20; font-weight: 500; }
+QPushButton:hover { background: #20262D; border-color: #929BA6; }
 QPushButton:focus { border-color: #4C9AFF; }
-QPushButton#navButton { text-align: center; border: 0; padding: 8px; color: #929BA6; background: transparent; }
+QPushButton#navButton { text-align: center; border: 0; padding: 9px 16px; color: #929BA6; background: transparent; }
 QPushButton#navButton:hover { color: #F0F2F4; background: #151A20; }
 QPushButton#navButton:focus { border: 1px solid #929BA6; }
 QPushButton#navButton:checked { color: #F0F2F4; background: #151A20; border-bottom: 2px solid #E10600; }
 QPushButton#navButton:checked:focus { border: 1px solid #929BA6; border-bottom: 2px solid #E10600; }
+QPushButton#navButton[workspaceActive="true"] { color: #F0F2F4; background: #151A20; border-bottom: 2px solid #E10600; }
+QPushButton#navButton[workspaceActive="true"]:focus { border: 1px solid #929BA6; border-bottom: 2px solid #E10600; }
 QPushButton#primaryAction { text-align: center; border: 0; background: #E10600; color: #FFFFFF; font-weight: 600; }
 QPushButton#primaryAction:hover { background: #C91510; }
 QPushButton#primaryAction:focus { border: 2px solid #F0F2F4; }
+QMenu { background: #151A20; color: #F0F2F4; border: 1px solid #3D4654; padding: 4px; }
+QMenu::item { padding: 8px 20px; }
+QMenu::item:selected { background: #292F38; }
 QComboBox, QSpinBox { background: #151A20; border: 1px solid #3D4654; border-radius: 4px; padding: 6px; min-width: 80px; min-height: 20px; }
 QScrollArea { border: 0; background: transparent; }
 QScrollBar:vertical { background: transparent; width: 8px; margin: 0; }
@@ -121,17 +126,32 @@ class Pitwall(QMainWindow):
         self.home_button.setObjectName("navButton")
         self.home_button.setCheckable(True)
         self.home_button.clicked.connect(lambda: self.open_page(7))
-        nav_layout.addWidget(self.home_button, 1)
-        short_names = ["Overview", "Telemetry", "Compare", "Track", "Strategy", "Insights", "Reports"]
-        for index, (name, short_name) in enumerate(zip(WORKSPACES, short_names)):
+        nav_layout.addWidget(self.home_button)
+        for index, short_name in enumerate(("Overview", "Telemetry")):
+            name = WORKSPACES[index]
             button = QPushButton(short_name)
             button.setObjectName("navButton")
             button.setAccessibleName(name)
             button.setToolTip(f"{name} (Ctrl+{index + 1})")
             button.setCheckable(True)
             button.clicked.connect(lambda checked=False, i=index: self.open_page(i))
-            nav_layout.addWidget(button, 1)
+            nav_layout.addWidget(button)
             self.buttons.append(button)
+        self.workspace_button = QPushButton("Workspaces")
+        self.workspace_button.setObjectName("navButton")
+        self.workspace_button.setAccessibleName("More workspaces")
+        self.workspace_button.setMinimumWidth(190)
+        self.workspace_button.setProperty("workspaceActive", False)
+        self.workspace_menu = QMenu(self.workspace_button)
+        self.workspace_actions = {}
+        for index in range(2, len(WORKSPACES)):
+            action = self.workspace_menu.addAction(WORKSPACES[index])
+            action.triggered.connect(lambda checked=False, i=index: self.open_page(i))
+            self.workspace_actions[index] = action
+        self.workspace_button.setMenu(self.workspace_menu)
+        nav_layout.addWidget(self.workspace_button)
+        nav_layout.addStretch()
+        for index in range(len(WORKSPACES)):
             shortcut = QShortcut(QKeySequence(f"Ctrl+{index + 1}"), self)
             shortcut.activated.connect(lambda i=index: self.open_page(i))
         outer.addWidget(nav)
@@ -386,6 +406,13 @@ class Pitwall(QMainWindow):
         self.home_button.setChecked(index == 7)
         for i, button in enumerate(self.buttons):
             button.setChecked(i == index)
+        in_menu = 2 <= index < len(WORKSPACES)
+        self.workspace_button.setText(WORKSPACES[index] if in_menu else "Workspaces")
+        self.workspace_button.setAccessibleName(f"{WORKSPACES[index]}, more workspaces" if in_menu else "More workspaces")
+        self.workspace_button.setProperty("workspaceActive", in_menu)
+        self.workspace_button.style().unpolish(self.workspace_button)
+        self.workspace_button.style().polish(self.workspace_button)
+        self.workspace_button.update()
 
     def load_gps(self, *_):
         self.gp.blockSignals(True)
@@ -466,12 +493,13 @@ class Pitwall(QMainWindow):
         if self.light_mode:
             for dark, light in (("#090B0E", "#F8FAFC"), ("#101318", "#FFFFFF"),
                                 ("#151A20", "#FFFFFF"), ("#292F38", "#CBD5E1"),
-                                ("#3D4654", "#94A3B8"), ("#F0F2F4", "#111827"),
+                                ("#3D4654", "#94A3B8"), ("#20262D", "#E2E8F0"), ("#F0F2F4", "#111827"),
                                 ("#929BA6", "#475569"), ("#252116", "#FFF8DE"),
                                 ("#E5C453", "#765800")):
                 stylesheet = stylesheet.replace(dark, light)
-        size = {"Compact": "12px", "Standard": "13px", "Focused": "14px"}[self.density.currentText()]
-        QApplication.instance().setStyleSheet(stylesheet.replace("font-size: 13px", f"font-size: {size}"))
+        size = {"Compact": "13px", "Standard": "14px", "Focused": "15px"}[self.density.currentText()]
+        base_font = "font-family: 'Segoe UI'; font-size: 14px"
+        QApplication.instance().setStyleSheet(stylesheet.replace(base_font, f"font-family: 'Segoe UI'; font-size: {size}"))
         self.update_logo()
         if self.data:
             self.draw_blueprint()

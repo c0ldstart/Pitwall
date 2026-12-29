@@ -14,6 +14,8 @@ Notable changes to Pitwall are documented here.
 
 ### Changed
 
+- Simplified the top navigation and grouped the remaining tools under a Workspaces menu.
+- Improved button styling and text readability across the home screen and 3D car controls.
 - Reworked the interface around a top navigation bar and a shared session selector.
 - Updated the home screen, workspace cards, telemetry controls, and layout for different window sizes.
 - Refined spacing, typography, scrollbars, focus states, and control alignment across the interface.

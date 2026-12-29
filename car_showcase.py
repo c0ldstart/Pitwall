@@ -92,7 +92,7 @@ def build_f1_car_3d_html(
     position: absolute;
     transform: translate(-50%, -50%);
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
@@ -114,7 +114,7 @@ def build_f1_car_3d_html(
     pointer-events: none;
     z-index: 10;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     color: {pal["text_secondary"]};
   }}
@@ -156,9 +156,9 @@ def build_f1_car_3d_html(
     border: 1px solid {pal["border"]};
     border-bottom: none;
     border-radius: 8px 8px 0 0;
-    padding: 3px 12px;
+    padding: 5px 12px;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
+    font-size: 12px;
     cursor: pointer;
     transition: color 140ms ease, border-color 140ms ease;
   }}
@@ -183,7 +183,7 @@ def build_f1_car_3d_html(
     align-items: baseline;
     gap: 12px;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     border-bottom: 1px solid {pal["border"]};
     padding-bottom: 5px;
@@ -216,14 +216,14 @@ def build_f1_car_3d_html(
     color: {pal["text_secondary"]};
     border: 1px solid {pal["border"]};
     border-radius: 6px;
-    height: 26px;
-    padding: 0 9px;
+    height: 32px;
+    padding: 0 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     line-height: 1;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
+    font-size: 12px;
     cursor: pointer;
     white-space: nowrap;
     transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
@@ -232,6 +232,10 @@ def build_f1_car_3d_html(
     color: {pal["text_primary"]};
     border-color: {pal["border_strong"]};
     background: {pal["table_hover"]};
+  }}
+  .cam-btn:focus-visible, .dock-toggle:focus-visible, input[type="range"]:focus-visible {{
+    outline: 2px solid {pal["telemetry_blue"]};
+    outline-offset: 2px;
   }}
   .cam-btn.active {{
     background: {pal["racing_red"]};
@@ -248,10 +252,10 @@ def build_f1_car_3d_html(
   .slider-wrap {{
     display: inline-flex;
     align-items: center;
-    height: 26px;
+    height: 32px;
     gap: 6px;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
+    font-size: 12px;
     color: {pal["text_secondary"]};
     font-variant-numeric: tabular-nums;
   }}

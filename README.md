@@ -50,7 +50,7 @@ Find the moments that shaped the comparison, with observations linked to positio
 
 Export telemetry, corner, and comparison data as CSV files or generate an engineering report as a PDF.
 
-Move between workspaces using the top navigation. Pitwall also includes dark and light themes, layout density settings, and keyboard shortcuts (`Ctrl+1`–`Ctrl+7`).
+Use the top navigation or the Workspaces menu to switch tools. Pitwall also includes dark and light themes, layout density settings, and keyboard shortcuts (`Ctrl+1`–`Ctrl+7`).
 
 ## Getting Started
 
