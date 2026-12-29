@@ -93,3 +93,44 @@ class NavigationTests(unittest.TestCase):
                             self.window.workspace_button.text()
                         ) + 48,
                     )
+
+    def test_theme_icon_toggles_without_changing_layout_preferences(self):
+        window = self.window
+        button = window.theme_button
+        initial_density = window.density.currentText()
+        initial_mode = window.light_mode
+        try:
+            self.assertFalse(window.light_mode)
+            self.assertEqual(button.text(), "")
+            self.assertEqual(button.accessibleName(), "Switch to light mode")
+            self.assertFalse(button.icon().isNull())
+            sun = button.icon().pixmap(18, 18).toImage()
+            button.click()
+            self.app.processEvents()
+            self.assertTrue(window.light_mode)
+            self.assertTrue("#F8FAFC" in self.app.styleSheet())
+            self.assertEqual(button.accessibleName(), "Switch to dark mode")
+            self.assertEqual(button.toolTip(), button.accessibleName())
+            self.assertFalse(button.icon().isNull())
+            self.assertNotEqual(sun, button.icon().pixmap(18, 18).toImage())
+            self.assertEqual(window.density.currentText(), initial_density)
+
+            for density in ("Compact", "Focused", "Standard"):
+                window.density.setCurrentText(density)
+                self.app.processEvents()
+                self.assertTrue(window.light_mode)
+                self.assertEqual(button.width(), button.height())
+                self.assertEqual(button.height(), window.density.height())
+                self.assertEqual(button.geometry().center().y(), window.density.geometry().center().y())
+
+            button.click()
+            self.app.processEvents()
+            self.assertFalse(window.light_mode)
+            self.assertIn("#090B0E", self.app.styleSheet())
+            self.assertEqual(button.icon().pixmap(18, 18).toImage(), sun)
+            self.assertEqual(window.pages.currentIndex(), 7)
+        finally:
+            window.density.setCurrentText(initial_density)
+            if window.light_mode != initial_mode:
+                button.click()
+            self.app.processEvents()

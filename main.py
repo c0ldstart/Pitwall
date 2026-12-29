@@ -5,8 +5,8 @@ import tempfile
 from html import escape as escape_html
 from pathlib import Path
 
-from PySide6.QtCore import QByteArray, Qt, QUrl
-from PySide6.QtGui import QKeySequence, QPainter, QPixmap, QShortcut
+from PySide6.QtCore import QByteArray, QSize, Qt, QUrl
+from PySide6.QtGui import QIcon, QKeySequence, QPainter, QPixmap, QShortcut
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QMainWindow,
@@ -42,6 +42,7 @@ QLabel#cardTitle { font-size: 16px; font-weight: 600; }
 QPushButton { text-align: left; border: 1px solid #3D4654; border-radius: 6px; padding: 9px 16px; color: #F0F2F4; background: #151A20; font-weight: 500; }
 QPushButton:hover { background: #20262D; border-color: #929BA6; }
 QPushButton:focus { border-color: #4C9AFF; }
+QPushButton#themeButton { text-align: center; padding: 0; }
 QPushButton#navButton { text-align: center; border: 0; padding: 9px 16px; color: #929BA6; background: transparent; }
 QPushButton#navButton:hover { color: #F0F2F4; background: #151A20; }
 QPushButton#navButton:focus { border: 1px solid #929BA6; }
@@ -105,16 +106,17 @@ class Pitwall(QMainWindow):
         caption.setObjectName("eyebrow")
         brand.addWidget(caption)
         brand.addStretch()
-        self.theme = QComboBox()
-        self.theme.setAccessibleName("Color theme")
-        self.theme.addItems(["Dark", "Light"])
-        self.theme.currentTextChanged.connect(self.apply_preferences)
-        brand.addWidget(self.theme)
+        self.theme_button = QPushButton()
+        self.theme_button.setObjectName("themeButton")
+        self.theme_button.setIconSize(QSize(18, 18))
+        self.theme_button.clicked.connect(self.toggle_theme)
+        brand.addWidget(self.theme_button)
         self.density = QComboBox()
         self.density.setAccessibleName("Layout density")
         self.density.addItems(["Standard", "Compact", "Focused"])
         self.density.currentTextChanged.connect(self.apply_preferences)
         brand.addWidget(self.density)
+        self.update_theme_button()
         outer.addLayout(brand)
 
         nav = QFrame()
@@ -496,8 +498,36 @@ class Pitwall(QMainWindow):
         painter.end()
         self.logo.setPixmap(pixmap)
 
+    def toggle_theme(self):
+        self.light_mode = not self.light_mode
+        self.apply_preferences()
+
+    def update_theme_button(self):
+        """Show the icon and accessible label for the next theme."""
+        if self.light_mode:
+            label, color = "Switch to dark mode", "#111827"
+            shape = '<path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>'
+        else:
+            label, color = "Switch to light mode", "#F0F2F4"
+            shape = ('<circle cx="12" cy="12" r="4"/>'
+                     '<path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
+               f'fill="none" stroke="{color}" stroke-width="1.8" '
+               f'stroke-linecap="round" stroke-linejoin="round">{shape}</svg>')
+        renderer = QSvgRenderer(QByteArray(svg.encode("utf-8")))
+        pixmap = QPixmap(36, 36)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        renderer.render(painter)
+        painter.end()
+        pixmap.setDevicePixelRatio(2)
+        self.theme_button.setIcon(QIcon(pixmap))
+        self.theme_button.setAccessibleName(label)
+        self.theme_button.setToolTip(label)
+        height = self.density.sizeHint().height()
+        self.theme_button.setFixedSize(height, height)
+
     def apply_preferences(self, *_):
-        self.light_mode = self.theme.currentText() == "Light"
         stylesheet = STYLE
         if self.light_mode:
             for dark, light in (("#090B0E", "#F8FAFC"), ("#101318", "#FFFFFF"),
@@ -510,6 +540,7 @@ class Pitwall(QMainWindow):
         base_font = "font-family: 'Segoe UI'; font-size: 14px"
         QApplication.instance().setStyleSheet(stylesheet.replace(base_font, f"font-family: 'Segoe UI'; font-size: {size}"))
         self.update_logo()
+        self.update_theme_button()
         self.update_workspace_button_width()
         if self.data:
             self.draw_blueprint()
