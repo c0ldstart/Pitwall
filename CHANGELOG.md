@@ -14,6 +14,7 @@ Notable changes to Pitwall are documented here.
 
 ### Changed
 
+- Refined button sizing and keyboard focus, removed excess outlines from the car controls and navigation, and simplified workspace cards.
 - Centered the workstation title in the header and sized the navigation bar to its controls.
 - Reduced button padding and removed default outlines, while retaining hover, pressed and keyboard focus feedback.
 - Simplified the top navigation and grouped the remaining tools under a Workspaces menu.

@@ -32,6 +32,7 @@ QMainWindow, QWidget#appRoot { background: #090B0E; }
 QWidget { color: #F0F2F4; font-family: 'Segoe UI'; font-size: 14px; }
 QLabel { background: transparent; }
 QFrame#navBar, QFrame#sessionBar, QFrame#workspaceCard, QFrame#launchDock { background: #101318; border: 1px solid #292F38; border-radius: 8px; }
+QFrame#navBar { border: 0; }
 QFrame#workspaceCard QLabel, QFrame#launchDock QLabel, QFrame#sessionBar QLabel { background: transparent; border: 0; }
 QLabel#logo { font-size: 24px; font-weight: 800; color: #F0F2F4; }
 QLabel#muted { color: #929BA6; }
@@ -39,7 +40,7 @@ QLabel#heading { font-size: 26px; font-weight: 600; }
 QLabel#heroKicker, QLabel#eyebrow { color: #929BA6; font-family: 'Consolas'; font-size: 13px; }
 QLabel#heroTitle { font-size: 36px; font-weight: 600; }
 QLabel#cardTitle { font-size: 16px; font-weight: 600; }
-QPushButton { text-align: left; border: 0; border-radius: 5px; padding: 6px 12px; color: #F0F2F4; background: #151A20; font-weight: 500; }
+QPushButton { text-align: center; border: 0; border-radius: 6px; padding: 8px 16px; color: #F0F2F4; background: #151A20; font-weight: 500; }
 QPushButton:hover { background: #20262D; }
 QPushButton:pressed { background: #292F38; }
 QPushButton:focus { border: 1px solid #4C9AFF; }
@@ -250,6 +251,8 @@ class Pitwall(QMainWindow):
         for page in self.extra.pages():
             self.pages.addWidget(page)
         self.pages.addWidget(self.build_home())
+        for button in self.findChildren(QPushButton):
+            button.setFocusPolicy(Qt.FocusPolicy.TabFocus)
 
         self.season.addItems(SEASONS)
         self.season.currentTextChanged.connect(self.load_gps)
@@ -334,9 +337,6 @@ class Pitwall(QMainWindow):
             card_layout = QVBoxLayout(card)
             card_layout.setContentsMargins(16, 16, 16, 16)
             card_layout.setSpacing(8)
-            number = QLabel(f"Workspace / {index + 1:02}")
-            number.setObjectName("eyebrow")
-            card_layout.addWidget(number)
             card_title = QLabel(name)
             card_title.setObjectName("cardTitle")
             card_layout.addWidget(card_title)
