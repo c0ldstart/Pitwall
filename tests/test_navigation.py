@@ -74,3 +74,22 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(self.window.pages.currentIndex(), 7)
         self.assertFalse(self.window.workspace_button.property("workspaceActive"))
         self.assertTrue(self.window.home_button.isChecked())
+
+    def test_navigation_stays_centered_for_all_workspaces(self):
+        for width in (1000, 1440):
+            self.window.resize(width, 800)
+            self.app.processEvents()
+            for index in (7, *range(len(self.main.WORKSPACES))):
+                with self.subTest(width=width, page=index):
+                    self.window.open_page(index)
+                    self.app.processEvents()
+                    nav = self.window.home_button.parentWidget()
+                    left = self.window.home_button.geometry().left()
+                    right = nav.width() - self.window.workspace_button.geometry().right() - 1
+                    self.assertLessEqual(abs(left - right), 2)
+                    self.assertGreaterEqual(
+                        self.window.workspace_button.width(),
+                        self.window.workspace_button.fontMetrics().horizontalAdvance(
+                            self.window.workspace_button.text()
+                        ) + 48,
+                    )

@@ -122,6 +122,7 @@ class Pitwall(QMainWindow):
         nav_layout = QHBoxLayout(nav)
         nav_layout.setContentsMargins(8, 4, 8, 4)
         nav_layout.setSpacing(4)
+        nav_layout.addStretch()
         self.home_button = QPushButton("Home")
         self.home_button.setObjectName("navButton")
         self.home_button.setCheckable(True)
@@ -140,7 +141,7 @@ class Pitwall(QMainWindow):
         self.workspace_button = QPushButton("Workspaces")
         self.workspace_button.setObjectName("navButton")
         self.workspace_button.setAccessibleName("More workspaces")
-        self.workspace_button.setMinimumWidth(190)
+        self.update_workspace_button_width()
         self.workspace_button.setProperty("workspaceActive", False)
         self.workspace_menu = QMenu(self.workspace_button)
         self.workspace_actions = {}
@@ -412,7 +413,15 @@ class Pitwall(QMainWindow):
         self.workspace_button.setProperty("workspaceActive", in_menu)
         self.workspace_button.style().unpolish(self.workspace_button)
         self.workspace_button.style().polish(self.workspace_button)
+        self.update_workspace_button_width()
         self.workspace_button.update()
+
+    def update_workspace_button_width(self):
+        metrics = self.workspace_button.fontMetrics()
+        labels = ["Workspaces", *WORKSPACES[2:]]
+        required = max(208, max(metrics.horizontalAdvance(label) for label in labels) + 48)
+        self._workspace_button_width = max(getattr(self, "_workspace_button_width", 0), required)
+        self.workspace_button.setFixedWidth(self._workspace_button_width)
 
     def load_gps(self, *_):
         self.gp.blockSignals(True)
@@ -501,6 +510,7 @@ class Pitwall(QMainWindow):
         base_font = "font-family: 'Segoe UI'; font-size: 14px"
         QApplication.instance().setStyleSheet(stylesheet.replace(base_font, f"font-family: 'Segoe UI'; font-size: {size}"))
         self.update_logo()
+        self.update_workspace_button_width()
         if self.data:
             self.draw_blueprint()
             self.draw_lab()
