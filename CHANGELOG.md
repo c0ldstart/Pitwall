@@ -6,6 +6,8 @@ Notable changes to Pitwall are documented here.
 
 ### 2026-12-29
 
+- Unified application and car control buttons around the borderless navigation style.
+- Made 3D car mouse interaction opt-in so the home page can scroll over the car by default.
 - Sized the Workspaces tab to its label and matched secondary button styling to navigation controls.
 - Increased the size and emphasis of the main navigation tabs while keeping the workspace menu centered.
 - Made the session selector more compact with tighter spacing and aligned controls.

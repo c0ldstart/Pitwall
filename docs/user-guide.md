@@ -48,6 +48,8 @@ The home screen also has a quick-launch selector and workspace cards.
 
 The home screen contains an interactive schematic Formula 1 car.
 
+Select **Enable car interaction** above the car to use its mouse controls. Select **Disable car interaction** to scroll over the car again.
+
 Use the car controls to:
 
 - Switch between camera views.

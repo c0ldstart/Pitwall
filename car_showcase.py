@@ -151,11 +151,10 @@ def build_f1_car_3d_html(
     transform: translate(-50%, calc(100% - 28px));
   }}
   .dock-toggle {{
-    background: {pal["bg_panel"]};
+    background: transparent;
     color: {pal["text_secondary"]};
-    border: 1px solid {pal["border"]};
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
+    border: 0;
+    border-radius: 6px;
     padding: 5px 12px;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
@@ -164,7 +163,7 @@ def build_f1_car_3d_html(
   }}
   .dock-toggle:hover {{
     color: {pal["text_primary"]};
-    border-color: {pal["border_strong"]};
+    background: {pal["table_hover"]};
   }}
   .dock-bar {{
     width: 100%;
@@ -236,8 +235,8 @@ def build_f1_car_3d_html(
     outline-offset: 2px;
   }}
   .cam-btn.active {{
-    background: {pal["racing_red"]};
-    color: #FFFFFF;
+    background: {pal["table_hover"]};
+    color: {pal["text_primary"]};
     font-weight: 600;
   }}
   .cam-btn.toggle-on {{

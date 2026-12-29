@@ -40,21 +40,15 @@ QLabel#heading { font-size: 26px; font-weight: 600; }
 QLabel#heroKicker, QLabel#eyebrow { color: #929BA6; font-family: 'Consolas'; font-size: 13px; }
 QLabel#heroTitle { font-size: 36px; font-weight: 600; }
 QLabel#cardTitle { font-size: 16px; font-weight: 600; }
-QPushButton { text-align: center; border: 0; border-radius: 6px; padding: 8px 16px; color: #929BA6; background: transparent; font-weight: 500; }
-QPushButton:hover { color: #F0F2F4; background: #20262D; }
+QPushButton { text-align: center; border: 0; border-radius: 6px; padding: 10px 20px; min-height: 22px; font-size: 15px; font-weight: 600; color: #929BA6; background: transparent; }
+QPushButton:hover { color: #F0F2F4; background: #151A20; }
 QPushButton:pressed { background: #292F38; }
-QPushButton:focus { border: 1px solid #4C9AFF; }
-QPushButton#themeButton { text-align: center; padding: 0; }
+QPushButton:focus { color: #F0F2F4; background: #3D4654; }
+QPushButton#themeButton { text-align: center; padding: 0; min-height: 0; }
 QPushButton#navButton { text-align: center; border: 0; padding: 10px 20px; min-height: 22px; font-size: 15px; font-weight: 600; color: #929BA6; background: transparent; }
 QPushButton#navButton:hover { color: #F0F2F4; background: #151A20; }
-QPushButton#navButton:focus { border: 1px solid #929BA6; }
-QPushButton#navButton:checked { color: #F0F2F4; background: #151A20; border-bottom: 2px solid #E10600; }
-QPushButton#navButton:checked:focus { border: 1px solid #929BA6; border-bottom: 2px solid #E10600; }
-QPushButton#navButton[workspaceActive="true"] { color: #F0F2F4; background: #151A20; border-bottom: 2px solid #E10600; }
-QPushButton#navButton[workspaceActive="true"]:focus { border: 1px solid #929BA6; border-bottom: 2px solid #E10600; }
-QPushButton#primaryAction { text-align: center; border: 0; background: #E10600; color: #FFFFFF; font-weight: 600; }
-QPushButton#primaryAction:hover { background: #C91510; }
-QPushButton#primaryAction:focus { border: 2px solid #F0F2F4; }
+QPushButton#navButton:checked, QPushButton#navButton[workspaceActive="true"] { color: #F0F2F4; background: #20262D; }
+QPushButton#navButton:focus { color: #F0F2F4; background: #3D4654; }
 QMenu { background: #151A20; color: #F0F2F4; border: 1px solid #3D4654; padding: 4px; }
 QMenu::item { padding: 8px 20px; }
 QMenu::item:selected { background: #292F38; }
@@ -286,10 +280,16 @@ class Pitwall(QMainWindow):
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
+        self.car_interaction_button = QPushButton("Enable car interaction")
+        self.car_interaction_button.setCheckable(True)
+        self.car_interaction_button.setToolTip("Enable mouse controls for the 3D car")
+        self.car_interaction_button.toggled.connect(self.set_car_interaction)
+        layout.addWidget(self.car_interaction_button, 0, Qt.AlignmentFlag.AlignHCenter)
         self.blueprint_view = QWebEngineView()
         self.blueprint_view.setAccessibleName("Interactive Formula 1 car showcase")
         self.blueprint_view.setMinimumHeight(480)
         self.blueprint_view.setMaximumHeight(480)
+        self.set_car_interaction(False)
         layout.addWidget(self.blueprint_view)
         self.draw_blueprint()
 
@@ -359,6 +359,16 @@ class Pitwall(QMainWindow):
         layout.addWidget(calendar)
         scroll.setWidget(page)
         return scroll
+
+    def set_car_interaction(self, enabled):
+        self.blueprint_view.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, not enabled)
+        self.blueprint_view.setFocusPolicy(Qt.FocusPolicy.StrongFocus if enabled else Qt.FocusPolicy.NoFocus)
+        if not enabled:
+            self.blueprint_view.clearFocus()
+        label = "Disable car interaction" if enabled else "Enable car interaction"
+        self.car_interaction_button.setText(label)
+        self.car_interaction_button.setAccessibleName(label)
+        self.car_interaction_button.setToolTip("Return to page scrolling" if enabled else "Enable mouse controls for the 3D car")
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -544,8 +554,7 @@ QPushButton:pressed { background: #94A3B8; }
 QPushButton#navButton { background: transparent; }
 QPushButton#navButton:hover, QPushButton#navButton:checked,
 QPushButton#navButton[workspaceActive="true"] { background: #E2E8F0; }
-QPushButton#primaryAction { background: #E10600; }
-QPushButton#primaryAction:hover { background: #C91510; }
+QPushButton:focus, QPushButton#navButton:focus { color: #111827; background: #CBD5E1; }
 """
         size = {"Compact": "13px", "Standard": "14px", "Focused": "15px"}[self.density.currentText()]
         base_font = "font-family: 'Segoe UI'; font-size: 14px"

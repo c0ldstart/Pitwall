@@ -7,7 +7,7 @@ from unittest.mock import patch
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 try:
-    from PySide6.QtCore import QTimer
+    from PySide6.QtCore import QTimer, Qt
     from PySide6.QtWidgets import QApplication, QLabel, QMessageBox
 except ImportError:
     QApplication = None
@@ -113,6 +113,20 @@ class NavigationTests(unittest.TestCase):
                     self.assertLess(left.geometry().right(), right.geometry().left())
                 for control in controls:
                     self.assertGreaterEqual(control.width(), control.fontMetrics().horizontalAdvance(control.currentText()) + 28, control.accessibleName())
+
+    def test_car_mouse_controls_are_opt_in(self):
+        button = self.window.car_interaction_button
+        view = self.window.blueprint_view
+        self.assertFalse(button.isChecked())
+        self.assertTrue(view.testAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents))
+        self.assertEqual(view.focusPolicy(), Qt.FocusPolicy.NoFocus)
+        button.click()
+        self.assertFalse(view.testAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents))
+        self.assertEqual(view.focusPolicy(), Qt.FocusPolicy.StrongFocus)
+        self.assertEqual(button.text(), "Disable car interaction")
+        button.click()
+        self.assertTrue(view.testAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents))
+        self.assertEqual(button.text(), "Enable car interaction")
 
     def test_theme_icon_toggles_without_changing_layout_preferences(self):
         window = self.window
