@@ -14,6 +14,7 @@ Notable changes to Pitwall are documented here.
 
 ### Changed
 
+- Centered the workstation title in the header and sized the navigation bar to its controls.
 - Reduced button padding and removed default outlines, while retaining hover, pressed and keyboard focus feedback.
 - Simplified the top navigation and grouped the remaining tools under a Workspaces menu.
 - Centered the top navigation and kept its workspace menu readable across window sizes.

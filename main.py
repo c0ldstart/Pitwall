@@ -10,7 +10,7 @@ from PySide6.QtGui import QIcon, QKeySequence, QPainter, QPixmap, QShortcut
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QMainWindow,
-    QMenu, QMessageBox, QPushButton, QScrollArea, QSpinBox, QStackedWidget, QTableWidget, QTableWidgetItem,
+    QMenu, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSpinBox, QStackedWidget, QTableWidget, QTableWidgetItem,
     QVBoxLayout, QWidget,
 )
 from PySide6.QtWebEngineWidgets import QWebEngineView
@@ -96,36 +96,42 @@ class Pitwall(QMainWindow):
         outer.setContentsMargins(28, 20, 28, 20)
         outer.setSpacing(12)
 
-        brand = QHBoxLayout()
+        brand = QGridLayout()
+        brand.setContentsMargins(0, 0, 0, 0)
+        brand.setColumnStretch(0, 1)
+        brand.setColumnStretch(2, 1)
         self.logo = QLabel()
         self.logo.setObjectName("logo")
         self.logo.setAccessibleName("Pitwall")
         self.update_logo()
-        brand.addWidget(self.logo)
-        brand.addSpacing(12)
-        caption = QLabel("Formula 1 / Engineering analysis")
+        brand.addWidget(self.logo, 0, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        caption = QLabel("F1 Analysis Workstation")
         caption.setObjectName("eyebrow")
-        brand.addWidget(caption)
-        brand.addStretch()
+        caption.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.header_caption = caption
+        brand.addWidget(caption, 0, 1, Qt.AlignmentFlag.AlignCenter)
+        brand_controls = QHBoxLayout()
+        brand_controls.addStretch()
         self.theme_button = QPushButton()
         self.theme_button.setObjectName("themeButton")
         self.theme_button.setIconSize(QSize(18, 18))
         self.theme_button.clicked.connect(self.toggle_theme)
-        brand.addWidget(self.theme_button)
+        brand_controls.addWidget(self.theme_button)
         self.density = QComboBox()
         self.density.setAccessibleName("Layout density")
         self.density.addItems(["Standard", "Compact", "Focused"])
         self.density.currentTextChanged.connect(self.apply_preferences)
-        brand.addWidget(self.density)
+        brand_controls.addWidget(self.density)
+        brand.addLayout(brand_controls, 0, 2)
         self.update_theme_button()
         outer.addLayout(brand)
 
         nav = QFrame()
         nav.setObjectName("navBar")
+        nav.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
         nav_layout = QHBoxLayout(nav)
         nav_layout.setContentsMargins(8, 4, 8, 4)
         nav_layout.setSpacing(4)
-        nav_layout.addStretch()
         self.home_button = QPushButton("Home")
         self.home_button.setObjectName("navButton")
         self.home_button.setCheckable(True)
@@ -154,11 +160,10 @@ class Pitwall(QMainWindow):
             self.workspace_actions[index] = action
         self.workspace_button.setMenu(self.workspace_menu)
         nav_layout.addWidget(self.workspace_button)
-        nav_layout.addStretch()
         for index in range(len(WORKSPACES)):
             shortcut = QShortcut(QKeySequence(f"Ctrl+{index + 1}"), self)
             shortcut.activated.connect(lambda i=index: self.open_page(i))
-        outer.addWidget(nav)
+        outer.addWidget(nav, 0, Qt.AlignmentFlag.AlignHCenter)
 
         session_bar = QFrame()
         session_bar.setObjectName("sessionBar")
