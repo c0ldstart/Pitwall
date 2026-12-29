@@ -85,6 +85,10 @@ Pitwall is in early development. The 3D car and PDF reports need further testing
 
 See the [Changelog](CHANGELOG.md) for a detailed history of updates.
 
+## Architecture
+
+For a look at how Pitwall is structured, see the [Architecture Guide](docs/architecture.md).
+
 ## Security
 
 Found a security vulnerability? Please report it privately instead of opening a public issue.
