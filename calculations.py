@@ -859,6 +859,8 @@ def build_print_report_html(
     livery_b_svg: str = "",
     included_sections: set[str] | None = None,
     ghost_summary: str = "",
+    *,
+    show_print_button: bool = True,
 ) -> str:
     """Build a self-contained print-ready HTML document for browser Print-to-PDF export with modular sections."""
     sections = included_sections if included_sections is not None else {"duel", "scorecard", "corners", "insights"}
@@ -906,6 +908,7 @@ def build_print_report_html(
     if "insights" in sections:
         body_sections.append(f"<h2>{sec_num}. Evidence-Backed Engineering Findings</h2>{insights_html}")
 
+    print_button = '<button class="print-btn" onclick="window.print()">Print / Save as PDF</button>' if show_print_button else ""
     generated_ts = datetime.now().strftime("%Y-%m-%d %H:%M")
     return f"""<!doctype html>
 <html lang="en">
@@ -1023,7 +1026,7 @@ def build_print_report_html(
   </style>
 </head>
 <body>
-  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  {print_button}
   <div class="header">
     <div>
       {logo_svg_light}

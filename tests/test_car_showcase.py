@@ -31,3 +31,12 @@ def test_car_scene_rejects_css_in_color_values():
     )
     assert 'red; color:expression(1)' not in html
     assert 'background:#4C9AFF' in html
+
+
+def test_car_scene_can_embed_the_local_library_without_file_access():
+    html = build_f1_car_3d_html(
+        "#4C9AFF", "#E10600", "VER", "NOR", "Demo",
+        three_script='window.test = "</ScRiPt>";',
+    )
+    assert 'src="three_pitwall.js"' not in html
+    assert 'window.test = "<\\/ScRiPt>";' in html

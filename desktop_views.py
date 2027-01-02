@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
     QComboBox, QFileDialog, QHBoxLayout, QLabel, QMessageBox, QPushButton,
     QSpinBox, QTableWidget, QVBoxLayout, QWidget,
 )
-from PySide6.QtWebEngineWidgets import QWebEngineView
+from webengine import create_local_web_view
 
 from calculations import build_print_report_html, simulate_pit_window_what_if
 from charts import (
@@ -21,9 +21,10 @@ class DesktopViews:
     def __init__(self, owner):
         self.owner = owner
         self.data = None
-        self.track_view = QWebEngineView()
-        self.strategy_view = QWebEngineView()
-        self.report_view = QWebEngineView()
+        directory = Path(owner.chart_directory.name)
+        self.track_view = create_local_web_view(directory / "track.html", webgl=True)
+        self.strategy_view = create_local_web_view(directory / "strategy.html")
+        self.report_view = create_local_web_view(directory / "report.html", javascript=False)
         self.mode = QComboBox()
         self.mode.addItems(["Time Delta", "Speed Delta", "Brake Heat", "Throttle Heat"])
         self.mode.currentTextChanged.connect(self.draw_track)
@@ -95,9 +96,11 @@ class DesktopViews:
 
     def show_figure(self, view, fig, name):
         path = Path(self.owner.chart_directory.name) / f"{name}.html"
-        path.write_text(fig.to_html(full_html=True, include_plotlyjs=True), encoding="utf-8")
+        path.write_text(fig.to_html(
+            full_html=True, include_plotlyjs=True,
+            config={"modeBarButtonsToRemove": ["toImage"]},
+        ), encoding="utf-8")
         view.setUrl(QUrl.fromLocalFile(str(path)))
-        view.reload()
 
     def update(self, data):
         self.data = data
@@ -115,11 +118,11 @@ class DesktopViews:
         self.draw_strategy()
         a, b = data["lap_a"], data["lap_b"]
         html = build_print_report_html(a["season"], a["circuit"].key, a["session"], a, b,
-                                       data["comparison"], data["corners"], data["insights"], "")
+                                       data["comparison"], data["corners"], data["insights"], "",
+                                       show_print_button=False)
         path = Path(self.owner.chart_directory.name) / "report.html"
         path.write_text(html, encoding="utf-8")
         self.report_view.setUrl(QUrl.fromLocalFile(str(path)))
-        self.report_view.reload()
 
     def draw_track(self, *_):
         if not self.data:

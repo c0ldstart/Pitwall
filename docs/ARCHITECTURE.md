@@ -26,6 +26,7 @@ All session data is currently synthetic and generated offline.
 | `calculations.py` | Synchronizes telemetry and calculates comparisons, corner metrics, strategy estimates, insights, and exports |
 | `charts.py` | Creates interactive Plotly charts for telemetry, circuits, and strategy |
 | `car_showcase.py` | Builds the interactive 3D car scene and its controls |
+| `webengine.py` | Restricts embedded views to local documents and rendering resources |
 | `blueprint.py` | Provides the schematic car blueprint used as a fallback |
 | `styles.py` | Shared visual styling and colour values |
 | `assets/` | Contains the Pitwall logo and locally bundled Three.js files |
@@ -65,6 +66,8 @@ Pitwall uses **Plotly** for telemetry traces, circuit views, and strategy charts
 
 The car showcase uses **Three.js** to render an interactive schematic car. The Three.js dependency is included in `assets/vendor/`, so the car scene does not need to download it at runtime.
 
+Each visualization uses a separate off-the-record Qt WebEngine profile and an allowlist for its generated HTML file. The car HTML embeds the bundled script, so local-file subresource access is unnecessary. Reports do not execute JavaScript; PDF export is handled by the native application.
+
 The application also includes a 2D blueprint fallback if the local 3D asset is unavailable. A working WebGL setup is needed for the interactive 3D scene.
 
 ## Reports and exports
@@ -79,6 +82,7 @@ The `tests/` directory includes checks for:
 - Chart and strategy simulation generation
 - Workspace navigation and theme controls
 - Local 3D asset use and car scene input handling
+- Embedded WebEngine URL and permission restrictions, local script isolation, and native PDF output
 
 Some interface tests use simulated web views. They do not replace testing the real charts, 3D scene, and PDF export in a running application.
 

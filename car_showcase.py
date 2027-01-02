@@ -15,6 +15,7 @@ def build_f1_car_3d_html(
     gp_label: str,
     light_mode: bool = False,
     height_px: int = 475,
+    three_script: str | None = None,
 ) -> str:
     """Return a self-contained theme-synced Three.js 3D CAD Blueprint F1 showcase with raycasted hover/click parts."""
     if not re.fullmatch(r"#[0-9a-fA-F]{6}", primary_color):
@@ -50,6 +51,14 @@ def build_f1_car_3d_html(
         "cadGridMinor": cad_grid_minor,
     }
     data_json = json.dumps(payload).replace("</", "<\\/")
+
+    # Inline the trusted bundled library in desktop views so no file-to-file
+    # access is required. Escape closing script tags before embedding.
+    if three_script is None:
+        script_tag = '<script src="three_pitwall.js"></script>'
+    else:
+        safe_script = re.sub(r"</script", lambda m: "<\\/" + m.group()[2:], three_script, flags=re.I)
+        script_tag = f"<script>{safe_script}</script>"
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -330,7 +339,7 @@ def build_f1_car_3d_html(
   </div>
 </div>
 
-<script src="three_pitwall.js"></script>
+{script_tag}
 <script>
 (function() {{
   const CFG = {data_json};

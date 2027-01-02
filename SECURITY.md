@@ -27,6 +27,12 @@ Dependabot checks Python dependencies and GitHub Actions for version updates eac
 
 Review audit failures and dependency update pull requests before releasing. Dependabot vulnerability alerts and security update pull requests must also be enabled in the repository's security settings. These automated checks do not cover every installed version, platform, or the locally bundled Three.js file.
 
+## Embedded web views
+
+Each chart, car scene, and report uses an isolated off-the-record Qt WebEngine profile. The application restricts page navigation and resource requests to its assigned generated HTML document and in-memory rendering resources. External URLs, other local files, popups, browser downloads, file selection, and device permission requests are blocked. Local storage, clipboard scripting, plugins, and DNS prefetch are disabled. Plotly and Three.js run locally; the bundled Three.js script is embedded in the generated car HTML. JavaScript is disabled in reports, and WebGL is enabled only for the car and track views. Native CSV and PDF exports remain available.
+
+These controls reduce the embedded browser's attack surface; they do not replace Chromium's sandbox or operating-system protections. Keep Qt patched and review new HTML or data inputs before displaying them.
+
 ## Exposed Credentials
 
 If you discover a credential exposed in the repository, report it privately and avoid sharing it further. The owner of the credential should revoke or rotate it; deleting it from a file alone does not make it safe.

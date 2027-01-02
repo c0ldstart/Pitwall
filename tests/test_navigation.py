@@ -21,21 +21,18 @@ class NavigationTests(unittest.TestCase):
         import desktop_views
 
         class MockWebView(QLabel):
+            def __init__(self, *_args, **_kwargs):
+                super().__init__()
+
             def setUrl(self, _url):
-                pass
-
-            def reload(self):
-                pass
-
-            def setHtml(self, _html):
                 pass
 
         cls.main = main
         cls.app = QApplication.instance() or QApplication([])
         cls.app.setStyleSheet(main.STYLE)
         cls.patches = [
-            patch.object(main, "QWebEngineView", MockWebView),
-            patch.object(desktop_views, "QWebEngineView", MockWebView),
+            patch.object(main, "create_local_web_view", MockWebView),
+            patch.object(desktop_views, "create_local_web_view", MockWebView),
             patch.object(QMessageBox, "critical", side_effect=AssertionError),
         ]
         for item in cls.patches:

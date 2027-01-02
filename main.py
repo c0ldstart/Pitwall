@@ -2,7 +2,6 @@
 
 import sys
 import tempfile
-from html import escape as escape_html
 from pathlib import Path
 
 from PySide6.QtCore import QByteArray, QSize, Qt, QUrl
@@ -13,7 +12,7 @@ from PySide6.QtWidgets import (
     QMenu, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSpinBox, QStackedWidget, QTableWidget, QTableWidgetItem,
     QVBoxLayout, QWidget,
 )
-from PySide6.QtWebEngineWidgets import QWebEngineView
+from webengine import create_local_web_view
 
 from calculations import format_delta, format_lap_time, synchronize_telemetry
 from demo_data import generate_lap_telemetry, get_available_laps, get_fastest_lap_number
@@ -86,6 +85,7 @@ class Pitwall(QMainWindow):
         self.light_mode = False
         self.chart_directory = tempfile.TemporaryDirectory(prefix="pitwall-")
         self.chart_path = Path(self.chart_directory.name) / "telemetry.html"
+        self.car_path = Path(self.chart_directory.name) / "car.html"
         self.pages = QStackedWidget()
         root = QWidget()
         self.setCentralWidget(root)
@@ -206,7 +206,7 @@ class Pitwall(QMainWindow):
         self.lab_info = QLabel()
         self.lab_info.setWordWrap(True)
         self.lab_info.setObjectName("muted")
-        self.chart = QWebEngineView()
+        self.chart = create_local_web_view(self.chart_path)
         lab_layout.addWidget(heading)
         lab_layout.addWidget(self.lab_info)
         lab_controls = QGridLayout()
@@ -285,7 +285,7 @@ class Pitwall(QMainWindow):
         self.car_interaction_button.setToolTip("Enable mouse controls for the 3D car")
         self.car_interaction_button.toggled.connect(self.set_car_interaction)
         layout.addWidget(self.car_interaction_button, 0, Qt.AlignmentFlag.AlignHCenter)
-        self.blueprint_view = QWebEngineView()
+        self.blueprint_view = create_local_web_view(self.car_path, webgl=True)
         self.blueprint_view.setAccessibleName("Interactive Formula 1 car showcase")
         self.blueprint_view.setMinimumHeight(480)
         self.blueprint_view.setMaximumHeight(480)
@@ -386,7 +386,8 @@ class Pitwall(QMainWindow):
         asset = Path(__file__).resolve().parent / "assets" / "vendor" / "three_pitwall.js"
         if not asset.is_file():
             svg = get_f1_blueprint_svg(self.light_mode)
-            self.blueprint_view.setHtml(f"<html><body>{svg}<p>3D car assets are unavailable.</p></body></html>")
+            self.car_path.write_text(f"<html><body>{svg}<p>3D car assets are unavailable.</p></body></html>", encoding="utf-8")
+            self.blueprint_view.setUrl(QUrl.fromLocalFile(str(self.car_path)))
             return
         if self.data:
             a = self.data["lap_a"]["driver"]
@@ -400,12 +401,10 @@ class Pitwall(QMainWindow):
             primary, accent = "#4C9AFF", "#E10600"
             label_a, label_b, gp = "DRIVER A", "DRIVER B", "SELECT A SESSION"
         html = build_f1_car_3d_html(primary, accent, label_a, label_b, gp,
-                                     light_mode=self.light_mode, height_px=480)
-        script_url = bytes(QUrl.fromLocalFile(str(asset)).toEncoded()).decode("ascii")
-        html = html.replace('src="three_pitwall.js"', f'src="{escape_html(script_url, quote=True)}"')
-        scene_path = Path(self.chart_directory.name) / "car.html"
-        scene_path.write_text(html, encoding="utf-8")
-        self.blueprint_view.setUrl(QUrl.fromLocalFile(str(scene_path)))
+                                     light_mode=self.light_mode, height_px=480,
+                                     three_script=asset.read_text(encoding="utf-8"))
+        self.car_path.write_text(html, encoding="utf-8")
+        self.blueprint_view.setUrl(QUrl.fromLocalFile(str(self.car_path)))
 
     @staticmethod
     def table_page(title, info, table):
@@ -637,9 +636,11 @@ QPushButton:focus, QPushButton#navButton:focus { color: #111827; background: #CB
             ghost_synced_df=ghost_sync, ghost_code=ghost_code if ghost_sync is not None else None,
             ghost_lap_num=ghost_lap,
         )
-        self.chart_path.write_text(fig.to_html(full_html=True, include_plotlyjs=True), encoding="utf-8")
+        self.chart_path.write_text(fig.to_html(
+            full_html=True, include_plotlyjs=True,
+            config={"modeBarButtonsToRemove": ["toImage"]},
+        ), encoding="utf-8")
         self.chart.setUrl(QUrl.fromLocalFile(str(self.chart_path)))
-        self.chart.reload()
 
     def jump_to_turn(self, *_):
         self.zoom_window = self.turn_selector.currentData()

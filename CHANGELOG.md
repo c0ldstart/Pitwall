@@ -7,6 +7,7 @@ Notable changes to Pitwall are documented here.
 ### 2027-01-02
 
 - Added weekly Dependabot checks for Python packages and GitHub Actions, plus automated Python dependency vulnerability audits.
+- Restricted embedded Qt WebEngine views to their generated local documents, with isolated off-the-record profiles and explicit permission denials. Kept interactive graphics enabled only where needed and moved report printing to the native PDF export. Removed the unsupported browser chart-image download control and added WebEngine security regression tests.
 
 ### 2026-12-29
 
