@@ -21,6 +21,12 @@ The maintainer will review the report, follow up if more information is needed, 
 
 Security fixes will be considered for the latest release and the `main` branch on a best-effort basis.
 
+## Dependency monitoring
+
+Dependabot checks Python dependencies and GitHub Actions for version updates each week. The [Dependency audit workflow](.github/workflows/dependency-audit.yml) checks the dependency tree resolved from `requirements.txt` for known vulnerabilities using pip-audit on Linux with Python 3.11. It runs on pushes and pull requests targeting `main`, weekly, and on manual request.
+
+Review audit failures and dependency update pull requests before releasing. Dependabot vulnerability alerts and security update pull requests must also be enabled in the repository's security settings. These automated checks do not cover every installed version, platform, or the locally bundled Three.js file.
+
 ## Exposed Credentials
 
 If you discover a credential exposed in the repository, report it privately and avoid sharing it further. The owner of the credential should revoke or rotate it; deleting it from a file alone does not make it safe.

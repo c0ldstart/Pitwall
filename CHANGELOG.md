@@ -4,6 +4,10 @@ Notable changes to Pitwall are documented here.
 
 ## [Unreleased]
 
+### 2027-01-02
+
+- Added weekly Dependabot checks for Python packages and GitHub Actions, plus automated Python dependency vulnerability audits.
+
 ### 2026-12-29
 
 - Unified application and car control buttons around the borderless navigation style.
