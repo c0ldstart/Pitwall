@@ -59,7 +59,7 @@ Make sure **Driver A** and **Driver B** are different drivers. The current pit-w
 
 Choose a folder in the **Export CSV files** dialog and check that you have permission to write to it.
 
-Pitwall uses fixed filenames for its CSV exports. Existing files with the same names may be overwritten, so use a separate folder to keep earlier exports.
+Pitwall uses fixed filenames for CSV exports and never replaces existing files or symbolic links. If the export is refused, choose a different folder or move the existing files. If an export fails partway through, check the files listed in the warning; they may be incomplete.
 
 ## A PDF report is missing or does not open
 

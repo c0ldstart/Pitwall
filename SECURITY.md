@@ -33,6 +33,10 @@ Each chart, car scene, and report uses an isolated off-the-record Qt WebEngine p
 
 These controls reduce the embedded browser's attack surface; they do not replace Chromium's sandbox or operating-system protections. Keep Qt patched and review new HTML or data inputs before displaying them.
 
+## CSV exports
+
+CSV exports use three fixed filenames and exclusive file creation. Existing files, directories, and symbolic links at those names are rejected, including entries created after the initial check. If an I/O error occurs, the application reports any newly created files that may be incomplete instead of attempting to remove them.
+
 ## Exposed Credentials
 
 If you discover a credential exposed in the repository, report it privately and avoid sharing it further. The owner of the credential should revoke or rotate it; deleting it from a file alone does not make it safe.

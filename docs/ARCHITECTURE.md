@@ -24,6 +24,7 @@ All session data is currently synthetic and generated offline.
 | `demo_data.py` | Generates deterministic demo telemetry, session grids, circuit coordinates, and race strategy data |
 | `season_data.py` | Defines available seasons, calendars, drivers, circuits, and sessions |
 | `calculations.py` | Synchronizes telemetry and calculates comparisons, corner metrics, strategy estimates, insights, and exports |
+| `csv_export.py` | Saves the three CSV datasets without replacing existing filesystem entries |
 | `charts.py` | Creates interactive Plotly charts for telemetry, circuits, and strategy |
 | `car_showcase.py` | Builds the interactive 3D car scene and its controls |
 | `webengine.py` | Restricts embedded views to local documents and rendering resources |
@@ -72,7 +73,7 @@ The application also includes a 2D blueprint fallback if the local 3D asset is u
 
 ## Reports and exports
 
-The analysis layer prepares CSV data for telemetry, corners, and driver comparisons. The Reports workspace also creates an HTML engineering report that can be saved as a PDF.
+The analysis layer prepares CSV data for telemetry, corners, and driver comparisons. The CSV writer uses exclusive file creation to reject existing files or links. The Reports workspace also creates an HTML engineering report that can be saved as a PDF.
 
 ## Tests
 

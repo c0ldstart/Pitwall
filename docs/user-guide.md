@@ -125,7 +125,7 @@ In the Reports workspace:
 - Select **Export CSV files** and choose a folder to save telemetry, corner, and comparison data.
 - Select **Save report as PDF** and choose where to save the engineering report.
 
-**CSV files use fixed names.** If files with the same names already exist in the selected folder, they may be overwritten. Choose a new or empty folder if you want to keep earlier exports.
+**CSV files use fixed names.** Pitwall will refuse to replace an existing file or symbolic link. Choose a new folder or move the earlier exports before saving again. If a write fails partway through, Pitwall lists any files created during that attempt.
 
 PDF export needs further testing across systems. Check that the saved file opens and contains the expected report.
 

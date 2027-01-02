@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QSpinBox, QTableWidget, QVBoxLayout, QWidget,
 )
 from webengine import create_local_web_view
+from csv_export import write_csv_exports
 
 from calculations import build_print_report_html, simulate_pit_window_what_if
 from charts import (
@@ -184,8 +185,11 @@ class DesktopViews:
         directory = QFileDialog.getExistingDirectory(self.owner, "Choose export folder")
         if not directory:
             return
-        for key, content in self.data["exports"].items():
-            (Path(directory) / (key.removesuffix("_csv") + ".csv")).write_text(content, encoding="utf-8")
+        try:
+            write_csv_exports(directory, self.data["exports"])
+        except (OSError, ValueError) as exc:
+            QMessageBox.warning(self.owner, "CSV export not completed", str(exc))
+            return
         QMessageBox.information(self.owner, "Export complete", "Telemetry, corners, and comparison CSV files saved.")
 
     def export_pdf(self):
